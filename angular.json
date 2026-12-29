@@ -90,10 +90,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "c4mWeb:build:production"
+              "buildTarget": "c4mWeb:build:production"
             },
             "development": {
-              "browserTarget": "c4mWeb:build:development"
+              "buildTarget": "c4mWeb:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -101,7 +101,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "c4mWeb:build"
+            "buildTarget": "c4mWeb:build"
           }
         },
         "test": {
