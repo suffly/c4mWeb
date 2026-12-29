@@ -31,10 +31,11 @@ export class MeetingviewlistComponent implements OnInit, OnDestroy {
   loading = false;
 
   Meetingrow : number;
+  Meetingset : number;
   MeetingviewModel : Meetingview[];
   dataSource = new MatTableDataSource<Meetingview>();
   //displayedColumns: string[] = ['index', 'meetingtype_name', 'meeting_set', 'meeting_year', 'meeting_time', 'meetingterm_name', 'meeting_date', 'count_consulation', 'count_consulationtotal', 'actions'];
-  displayedColumns: string[] = ['index', 'meeting_set', 'meeting_year', 'meeting_time', 'meetingterm_name', 'meeting_date', 'owner_name', 'count_consulation', 'count_consulationtotal', 'actions'];
+  displayedColumns: string[] = ['index', 'meeting_set', 'meeting_year', 'meeting_time', 'meetingterm_name', 'meeting_date', 'meeting_channel', 'owner_name', 'count_consulation', 'count_consulationtotal', 'actions'];
   pageSize: number = 10;
   pageSizeOptions = [10, 25, 50];
   currentPage = 0;
@@ -50,6 +51,7 @@ export class MeetingviewlistComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void{
     localStorage.removeItem("meetingview");
+    localStorage.removeItem("meetingset");
     localStorage.removeItem("counselorpage");
     this.currentPage = JSON.parse(localStorage.getItem('meetingpage')||'{}')
     this.loadData();
@@ -158,7 +160,9 @@ export class MeetingviewlistComponent implements OnInit, OnDestroy {
     this.id = data.meeting_id;
     this.index = i;
     this.Meetingrow = data.meeting_id;
+    this.Meetingset = data.meetingset_id;
     localStorage.setItem('meetingview', JSON.stringify(this.Meetingrow));
+    localStorage.setItem('meetingset', JSON.stringify(this.Meetingset));
 
     setTimeout(() => {
       this.router.navigate(['/counselor'])

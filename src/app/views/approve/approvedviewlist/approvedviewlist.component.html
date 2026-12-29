@@ -18,7 +18,13 @@
         <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
             <ng-container matColumnDef="index">
                 <th mat-header-cell *matHeaderCellDef> ลำดับ </th>
-                <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}}
+                <!-- [Edited by Antigravity | 2026-12-24 18:20] เพิ่มแท็กปิด </td> ให้ครบถ้วน (โค้ดเดิม) -->
+                <!-- <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}} -->
+
+                <!-- [Added by Antigravity | 2026-12-24 18:20] เพิ่มแท็กปิด </td> ให้ครบถ้วน (โค้ดใหม่) -->
+                <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}} </td>
+                <!-- [End Added by Antigravity | 2026-12-24 18:20] -->
+
             </ng-container>
             <!-- <ng-container matColumnDef="meetingtype_name">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> ประเภทการประชุม </th>
@@ -44,6 +50,10 @@
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> วันที่ประชุม </th>
                 <td mat-cell *matCellDef="let element"> {{element.meeting_date | thaidate: 'medium'}} </td>
             </ng-container>
+            <ng-container matColumnDef="meeting_channel">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> ช่องทางการหารือ </th>
+                <td mat-cell *matCellDef="let element"> {{element.meetingchannel_desc}} </td>
+            </ng-container>
             <ng-container matColumnDef="owner_name">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> ผู้รับผิดชอบ </th>
                 <td mat-cell *matCellDef="let element"> {{element.owner_name}} </td>
@@ -62,7 +72,8 @@
           
                 <td mat-cell *matCellDef="let element; let i=index;" style="text-align: center;">
                     
-                    <mat-button *ngIf="this.btn_owner" mat-flat-button class="btn btn-success btn-add" (click)="editOwner(i,element)">
+                    <!-- [Edited by Antigravity | 2026-12-24 18:20] เปลี่ยนแท็ก <mat-button> ที่ไม่ถูกต้องเป็น <button type="button"> (โค้ดเดิม) -->
+                    <!-- <mat-button *ngIf="this.btn_owner" mat-flat-button class="btn btn-success btn-add" (click)="editOwner(i,element)">
                         มอบหมาย
                     </mat-button>
                     <mat-button *ngIf="this.btn_public" mat-flat-button class="btn btn-success btn-add" (click)="public(i,element)">
@@ -70,7 +81,20 @@
                     </mat-button>
                     <mat-button *ngIf="this.btn_approve" mat-flat-button class="btn btn-success btn-add" (click)="Approved(i,element)">
                         อนุมัติ
-                    </mat-button>
+                    </mat-button> -->
+
+                    <!-- [Added by Antigravity | 2026-12-24 18:20] เปลี่ยนแท็ก <mat-button> ที่ไม่ถูกต้องเป็น <button type="button"> (โค้ดใหม่) -->
+                    <button type="button" *ngIf="this.btn_owner" mat-flat-button class="btn btn-success btn-add" (click)="editOwner(i,element)">
+                        มอบหมาย
+                    </button>
+                    <button type="button" *ngIf="this.btn_public" mat-flat-button class="btn btn-success btn-add" (click)="public(i,element)">
+                        เผยแพร่
+                    </button>
+                    <button type="button" *ngIf="this.btn_approve" mat-flat-button class="btn btn-success btn-add" (click)="Approved(i,element)">
+                        อนุมัติ
+                    </button>
+                    <!-- [End Added by Antigravity | 2026-12-24 18:20] -->
+
                     <button mat-icon-button style="color: #8FBC8F" (click)="OpenscreenExport(i,element)">
                         <mat-icon aria-label="Edit">download</mat-icon>
                     </button>       

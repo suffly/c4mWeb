@@ -121,6 +121,38 @@ export class MeetingDownloaddialogComponent implements OnInit {
             this.loading = false;
         }
 
+        if (data.template_index == 4)
+        {
+          var filename = "";
+          this.ReportmeetingService.Createmeetingmplistreport(this.MeetingViewModel.meeting_id).subscribe((response: Blob) => {
+            this.date = new Date();
+            let latest_date = this.datepipe.transform(this.date, 'ddMMyyyy_HHmmss');
+            filename = data.template_topic + latest_date?.toString() + ".xlsx";
+            this.FileSaverService.save(response, filename);
+            this.showSuccess('ดาวน์โหลดข้อมูลสำเร็จ');
+            this.loading = false;
+          }),
+            (error: any) => console.log('Error downloading the file'), //when you use stricter type checking
+            () => console.info('File downloaded successfully');
+            this.loading = false;
+        }
+
+        if (data.template_index == 5)
+        {
+          var filename = "";
+          this.ReportmeetingService.Createmeetingmplistchannelreport(this.MeetingViewModel.meeting_id).subscribe((response: Blob) => {
+            this.date = new Date();
+            let latest_date = this.datepipe.transform(this.date, 'ddMMyyyy_HHmmss');
+            filename = data.template_topic + latest_date?.toString() + ".xlsx";
+            this.FileSaverService.save(response, filename);
+            this.showSuccess('ดาวน์โหลดข้อมูลสำเร็จ');
+            this.loading = false;
+          }),
+            (error: any) => console.log('Error downloading the file'), //when you use stricter type checking
+            () => console.info('File downloaded successfully');
+            this.loading = false;
+        }
+
     }
   }
 

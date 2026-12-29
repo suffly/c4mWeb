@@ -31,6 +31,14 @@ export class CounselorService {
     );
   }
 
+  UpdateProfileData(): Observable<any>{
+    return this.http.post<number>(`${this.baseUrl}/UpdateProfileData`, {}).pipe(
+      map((MemberData: number) => {
+        return MemberData;
+      })
+    );
+  }
+
   Getcounselor_byID(Counselor: Counselor): Observable<any>{
     return this.http.post<Counselor>(`${this.baseUrl}/Getcounselor_byID`,Counselor).pipe(
       map((CounselorData: Counselor) => {

@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { MeetingService } from 'src/app/services/meeting.service';
 import { Meetingview } from 'src/app/models/meetingview';
 import { Meeting } from 'src/app/models/meeting';
-import { publishFacade } from '@angular/compiler';
+import { Userprofile } from '@app/models/userprofile';
 
 @Component({
   selector: 'app-meeting-deletedialog',
@@ -23,7 +23,11 @@ export class MeetingDeletedialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public MeetingViewModel: Meetingview,
    ) {}
 
+  currentUser: Userprofile;
+  private readonly CURRENT_USER = 'currentUser';
+
   ngOnInit(): void {
+    this.currentUser = JSON.parse(localStorage.getItem(this.CURRENT_USER) || '{}');
   }
 
   refresh(): void {
@@ -33,6 +37,7 @@ export class MeetingDeletedialogComponent implements OnInit {
   }
 
   async confirmDelete(Meeting: Meeting): Promise<void> {
+    Meeting.user_login = this.currentUser.user_login;
     (await this.MeetingService.DeleteMeeting(Meeting)).subscribe(data => {
       if (data == 0) {this.showWarning('ไม่สามารถลบข้อมูลการประชุมได้');}
       else {this.showSuccess('ลบข้อมูลการประชุมเรียบร้อย');}  

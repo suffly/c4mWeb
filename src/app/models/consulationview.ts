@@ -23,4 +23,7 @@ export class Consulationview {
     // update_title:string;
     // update_name:string;
     // update_surname:string;
+
+    //notmapped
+    check:number;
 }

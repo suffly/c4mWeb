@@ -1,4 +1,10 @@
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+// [Edited by Antigravity | 2026-12-24 18:20] นำ CUSTOM_ELEMENTS_SCHEMA ออกเพื่อให้ Angular ตรวจสอบแท็กใน template อย่างเคร่งครัด (โค้ดเดิม)
+// import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+// [Added by Antigravity | 2026-12-24 18:20] import เฉพาะ NgModule
+import { NgModule } from '@angular/core';
+// [End Added by Antigravity | 2026-12-24 18:20]
+
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -324,12 +330,20 @@ export const APP_DATE_FORMATS = {
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
     { provide: MAT_DATE_LOCALE, useValue: 'th-TH' },
     { provide: DateAdapter, useClass: AppDateAdapter },
-    { provide: DatePipe },
+    // [Edited by Antigravity | 2026-12-24 18:20] ลบ DatePipe ที่ประกาศซ้ำ และนำ MatDatepickerModule (NgModule) ออกจาก providers (โค้ดเดิม)
+    // { provide: DatePipe },
+    // { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
+    // DatePipe, 
+    // MatDatepickerModule,
+
+    // [Added by Antigravity | 2026-12-24 18:20] คงไว้เฉพาะ provider ที่ถูกต้องและไม่ซ้ำ
     { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
-    DatePipe, 
-    MatDatepickerModule,
+    DatePipe,
+    // [End Added by Antigravity | 2026-12-24 18:20]
+
   ],
   bootstrap: [AppComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  // [Edited by Antigravity | 2026-12-24 18:20] นำ CUSTOM_ELEMENTS_SCHEMA ออกหลังจากแก้แท็ก <mat-button> ทั้งหมดแล้ว (โค้ดเดิม)
+  // schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }

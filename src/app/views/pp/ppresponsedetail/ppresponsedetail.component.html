@@ -97,7 +97,13 @@
                     </button>
                 </th>
     
-                <td mat-cell *matCellDef="let element; let i=indexAttachres;" style="text-align: center;">
+                <!-- [Edited by Antigravity | 2026-12-24 18:20] แก้ตัวแปร index ใน *matCellDef จาก indexAttachres เป็น index (โค้ดเดิม) -->
+<!-- <td mat-cell *matCellDef="let element; let i=indexAttachres;" style="text-align: center;"> -->
+
+                <!-- [Added by Antigravity | 2026-12-24 18:20] แก้ตัวแปร index ใน *matCellDef จาก indexAttachres เป็น index (โค้ดใหม่) -->
+<td mat-cell *matCellDef="let element; let i = index;" style="text-align: center;">
+                <!-- [End Added by Antigravity | 2026-12-24 18:20] -->
+
                     <button mat-icon-button style="color: #8FBC8F" (click)="downloadAttachres(i,element)">
                         <mat-icon aria-label="Edit">download</mat-icon>
                     </button>

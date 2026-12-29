@@ -21,7 +21,7 @@
                                     <ngx-mat-select-search [formControl]="CounselorviewFilter" placeholderLabel="ค้นหาผู้หารือ" noEntriesFoundLabel="ไม่พบผู้หารือ"></ngx-mat-select-search>
                                 </mat-option>
                                 <mat-option *ngFor="let element of this.FilteredCounselorview | async" [value]="element.counselor_id">
-                                    {{element.counselor_title}}{{element.counselor_name}} {{element.counselor_middlename}} {{element.counselor_surname}}
+                                    {{element.counselor_title}}{{element.counselor_name}} {{element.counselor_middlename}} {{element.counselor_surname}} {{element.counselorset_id}}
                                 </mat-option>
                             </mat-select>
                             <mat-error *ngIf="frmGrpAddCounselor.controls.ddlcounselor.hasError('required')">กรุณาเลื่อกผู้หารือ</mat-error>

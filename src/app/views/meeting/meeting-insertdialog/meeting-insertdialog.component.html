@@ -73,6 +73,19 @@
                             <mat-error *ngIf="frmGrpAddMeeting.controls.meetingtime.hasError('required')">กรุณาระบุครั้งที่การประชุม</mat-error>
                         </mat-form-field>
                     </div>
+                    <div class="form-group"><label for="">ช่องทางการหารือ</label></div>
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>เลือกช่องทางการหารือ</mat-label>
+                            <mat-select formControlName="ddlchannel" placeholder="ช่องทางการหารือ" 
+                                [(ngModel)]="this.MeetingViewModel.meetingchannel_id" [errorStateMatcher]="matcher">
+                                <mat-option *ngFor="let element of this.MeetingchannelModel" [value]="element.meetingchannel_id">
+                                    {{element.meetingchannel_desc}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="frmGrpAddMeeting.controls.ddlchannel.hasError('required')">กรุณาระบุช่องทางการหารือการประชุม</mat-error>
+                        </mat-form-field>
+                    </div>
                     <div class="form-group"><label for="">วันที่ประชุม</label></div>
                     <div class="form-group">
                         <mat-form-field appearance="fill">

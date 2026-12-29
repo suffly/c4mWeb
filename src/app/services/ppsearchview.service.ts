@@ -1,4 +1,5 @@
 import { Ppsearchview } from '@app/models/ppsearchview';
+
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpEvent, HttpRequest} from '@angular/common/http';
 import { environment } from 'src/environments/environment';
@@ -22,13 +23,13 @@ export class PpsearchviewService {
     );
   }
 
-  Getppsearch_ByMP(Ppsearchview: Ppsearchview): Observable<any> {
-    return this.http.post<Ppsearchview[]>(`${this.baseUrl}/Getppsearch_ByMP`, Ppsearchview).pipe(
-      map((PpsearchviewData: Ppsearchview[]) => {
-        return PpsearchviewData;
-      })
-    );
-  }
+  // Getppsearch_ByMP(Ppsearchview: Ppsearchview): Observable<any> {
+  //   return this.http.post<Ppsearchview[]>(`${this.baseUrl}/Getppsearch_ByMP`, Ppsearchview).pipe(
+  //     map((PpsearchviewData: Ppsearchview[]) => {
+  //       return PpsearchviewData;
+  //     })
+  //   );
+  // }
 
   Getppsearch_byID(Ppsearchview: Ppsearchview): Observable<any> {
     return this.http.post<Ppsearchview[]>(`${this.baseUrl}/Getppsearch_byID`, Ppsearchview).pipe(

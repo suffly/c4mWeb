@@ -7,8 +7,20 @@
       "jasmine"
     ]
   },
+  // [Edited by Antigravity | 2026-12-24 18:20] เพิ่ม src/app/app.module.ts ใน files เพื่อให้ ngc -p tsconfig.spec.json รู้จัก component ใน AppModule (โค้ดเดิม)
+  // "include": [
+  //   "src/**/*.spec.ts",
+  //   "src/**/*.d.ts"
+  // ]
+
+  // [Added by Antigravity | 2026-12-24 18:20] เพิ่ม files สำหรับ app.module.ts และคง include เดิม
+  "files": [
+    "src/app/app.module.ts"
+  ],
   "include": [
     "src/**/*.spec.ts",
     "src/**/*.d.ts"
   ]
+  // [End Added by Antigravity | 2026-12-24 18:20]
+
 }

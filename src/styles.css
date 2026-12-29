@@ -328,9 +328,15 @@ body .push-right {
     color: blue !important;
     fill: blue !important;
 }
+
 .orange-icon {
     color: orange !important;
     fill: orange !important;
+}
+
+.yellow-icon {
+    color: yellow !important;
+    fill: yellow !important;
 }
 
 /* เมนู ยืนยันความเป็นอิสระ -> รายงานการยืนยัน */

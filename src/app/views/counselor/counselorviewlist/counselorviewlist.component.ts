@@ -40,7 +40,7 @@ export class CounselorviewlistComponent implements OnInit, OnDestroy {
   dataSource = new MatTableDataSource<Consulationview>();
   displayedColumns: string[] = ['index', 'counselor_title', 'counselor_name', 'counselor_middlename', 'counselor_surname', 'counselortype_name', 'partylist_name', 'counselordivision_name', 'count_consulationdetail', 'actions'];
   pageSize: number = 10;
-  pageSizeOptions = [10, 20, 30];
+  pageSizeOptions = [10, 20, 30, 40, 50, 100];
   currentPage = 0;
   index: number;
   id: number;
@@ -81,7 +81,7 @@ export class CounselorviewlistComponent implements OnInit, OnDestroy {
                           "    ชุดที่ " + data.meetingset_desc + 
                           "    ปีที่ " + data.meeting_year + 
                           "    ครั้งที่ " + data.meeting_time + 
-                          "    ( " + data.meetingterm_name +" )";
+                          "    " + data.meetingterm_name;
       this.MeetingDate = data.meeting_date;
     });
     

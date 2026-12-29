@@ -11,7 +11,13 @@
         <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
             <ng-container matColumnDef="index">
                 <th mat-header-cell *matHeaderCellDef> ลำดับ </th>
-                <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}}
+                <!-- [Edited by Antigravity | 2026-12-24 18:20] เพิ่มแท็กปิด </td> ให้ครบถ้วน (โค้ดเดิม) -->
+                <!-- <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}} -->
+
+                <!-- [Added by Antigravity | 2026-12-24 18:20] เพิ่มแท็กปิด </td> ให้ครบถ้วน (โค้ดใหม่) -->
+                <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}} </td>
+                <!-- [End Added by Antigravity | 2026-12-24 18:20] -->
+
             </ng-container>
             <ng-container matColumnDef="response_topic">
                 <th mat-header-cell *matHeaderCellDef> แจ้งผลข้อปรึกษาหารือ </th>
@@ -45,9 +51,17 @@
                     <!-- <button mat-icon-button color="primary" (click)="viewDetail(i,element)">
                         <mat-icon aria-label="question_answer">question_answer</mat-icon>
                     </button> -->
-                    <mat-button mat-flat-button class="btn btn-success btn-add" (click)="viewDetail(i,element)">
+                    <!-- [Edited by Antigravity | 2026-12-24 18:20] เปลี่ยนแท็ก <mat-button> ที่ไม่ถูกต้องเป็น <button type="button"> (โค้ดเดิม) -->
+                    <!-- <mat-button mat-flat-button class="btn btn-success btn-add" (click)="viewDetail(i,element)">
                         รายการเอียดผลดำเนินการ
-                    </mat-button>
+                    </mat-button> -->
+
+                    <!-- [Added by Antigravity | 2026-12-24 18:20] เปลี่ยนแท็ก <mat-button> ที่ไม่ถูกต้องเป็น <button type="button"> (โค้ดใหม่) -->
+                    <button type="button" mat-flat-button class="btn btn-success btn-add" (click)="viewDetail(i,element)">
+                        รายการเอียดผลดำเนินการ
+                    </button>
+                    <!-- [End Added by Antigravity | 2026-12-24 18:20] -->
+
                 </td>
             </ng-container>
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

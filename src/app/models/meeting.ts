@@ -4,6 +4,7 @@ export class Meeting {
     meetingtype_id:number;
     meetingterm_id:number;
     meetingset_id:number;
+    meetingchannel_id:number;
     meeting_year:number;
     meeting_time:number;
     count_consulation:number;
@@ -21,4 +22,5 @@ export class Meeting {
     meetingtype_name:string;
     meetingterm_name:string;
     progressstatus_name:string;
+    user_login:string;
 }

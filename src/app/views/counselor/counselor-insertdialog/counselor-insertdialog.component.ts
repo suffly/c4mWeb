@@ -47,6 +47,7 @@ export class CounselorInsertdialogComponent implements OnInit, AfterViewInit, On
   matcher = new MyErrorStateMatcher();
 
   Meetingrow:number;
+  Meetingsetrow:number;
 
   CounselorviewModel: Counselorview[];
 
@@ -91,6 +92,7 @@ export class CounselorInsertdialogComponent implements OnInit, AfterViewInit, On
     this.loading = true;
     this.currentUser = JSON.parse(localStorage.getItem(this.CURRENT_USER) || '{}');
     this.Meetingrow = JSON.parse(localStorage.getItem('meetingview')||'{}');
+    this.Meetingsetrow = JSON.parse(localStorage.getItem('meetingset')||'{}');
     var Counselor = new Counselorview();
     //this.CounselorviewService.GetCounselorviewActive(Counselor).subscribe(data => {this.CounselorviewModel = data});
     this.loading = false;
@@ -163,7 +165,8 @@ export class CounselorInsertdialogComponent implements OnInit, AfterViewInit, On
   setInitialValue() {
     
     var Counselor = new Counselorview();
-    this.CounselorviewService.GetCounselorviewActive(Counselor).subscribe(data => {
+    Counselor.counselorset_id = this.Meetingsetrow;
+    this.CounselorviewService.Getcounselorview_bySet(Counselor).subscribe(data => {
       this.CounselorviewModel = data;
       this.FilteredCounselorview.next(this.CounselorviewModel.slice());
     })

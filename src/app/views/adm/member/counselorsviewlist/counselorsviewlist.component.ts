@@ -78,6 +78,21 @@ export class CounselorsviewlistComponent implements OnInit, OnDestroy {
         }
       });
     }
+
+    UpdateUser(){
+      this.loading = true;
+      this.CounselorService.UpdateProfileData().subscribe(data => {
+        if(data == 1) {
+          setTimeout(() => {
+            this.loadData()}, 500); 
+          this.loading = false;
+          this.showSuccess('Update AD Data Success');
+        } else {
+          this.loading = false;
+          this.showWarning('Update AD Data Fail');
+        }
+      });
+    }
   
     backClicked(){
   

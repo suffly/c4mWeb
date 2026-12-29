@@ -2,7 +2,11 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
+    // [Edited by Antigravity | 2026-12-29 15:42] นำ ignoreDeprecations ("5.0") ออก เนื่องจากถูก deprecate ใน TypeScript 6.0 และไม่จำเป็นหลังลบ option ที่ deprecated แล้ว (โค้ดเดิม)
+    // "ignoreDeprecations" : "5.0",
+    "rootDir" : "./src",
+    // [Edited by Antigravity | 2026-12-29 15:42] นำ baseUrl ออก เนื่องจากถูก deprecate ใน TypeScript 6.0/7.0 และย้ายไปกำหนดใน paths แทน (โค้ดเดิม)
+    // "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
     "strict": true,
@@ -13,21 +17,35 @@
     "noFallthroughCasesInSwitch": true,
     "sourceMap": true,
     "declaration": false,
-    "downlevelIteration": true,
+    // [Edited by Antigravity | 2026-12-29 15:42] นำ downlevelIteration ออก เนื่องจากถูก deprecate ใน TypeScript 6.0/7.0 และ target เป็น ES2022 อยู่แล้ว (โค้ดเดิม)
+    // "downlevelIteration": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    //"moduleResolution": "node",
+    "moduleResolution": "bundler",  //for Typescript 7.0
     "importHelpers": true,
     "target": "ES2022",
-    "module": "ES2022",
+    //"module": "ES2022",
+    "module": "esnext",  //for Typescript 7.0
+    "esModuleInterop": true,
     "useDefineForClassFields": false,
     "lib": [
       "ES2022",
       "dom"
     ],
+    // [Edited by Antigravity | 2026-12-29 15:42] ปรับ paths ให้ใช้ ./src/... และเพิ่ม src/* เพื่อรองรับการนำ baseUrl ออก (โค้ดเดิม)
+    // "paths": {
+    //   "@app/*": [ "src/app/*" ],
+    //   "@environments/*": [ "src/environments/*" ]
+    // }
+
+    // [Added by Antigravity | 2026-12-29 15:42] กำหนด paths ด้วย ./src/... และเพิ่ม src/* แทนการใช้ baseUrl
     "paths": {
-      "@app/*": [ "src/app/*" ],
-      "@environments/*": [ "src/environments/*" ]
+      "@app/*": [ "./src/app/*" ],
+      "@environments/*": [ "./src/environments/*" ],
+      "src/*": [ "./src/*" ]
     }
+    // [End Added by Antigravity | 2026-12-29 15:42]
+
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

@@ -71,7 +71,13 @@ export class AttachresInsertdialogComponent implements OnInit{
     this.Meetingrow = JSON.parse(localStorage.getItem('meetingview')||'{}');
     this.Counselorrow = JSON.parse(localStorage.getItem('counselorview')||'{}');
     this.Consulationrow = JSON.parse(localStorage.getItem('consulationview')||'{}');
-    this.Consulationministryrow = JSON.parse(localStorage.getItem('consulationminitryview')||'{consulationminitryview}')
+    // [Edited by Antigravity | 2026-12-24 18:20] แก้ fallback ของ JSON.parse จาก '{consulationminitryview}' (JSON ไม่ถูกต้อง) เป็น '{}' (โค้ดเดิม)
+    // this.Consulationministryrow = JSON.parse(localStorage.getItem('consulationminitryview')||'{consulationminitryview}')
+
+    // [Added by Antigravity | 2026-12-24 18:20] ใช้ fallback '{}' ที่เป็น JSON ถูกต้อง
+    this.Consulationministryrow = JSON.parse(localStorage.getItem('consulationminitryview') || '{}');
+    // [End Added by Antigravity | 2026-12-24 18:20]
+
     this.Responserow = JSON.parse(localStorage.getItem('response')||'{}');
 
   }

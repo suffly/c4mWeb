@@ -85,7 +85,7 @@ export class ConsulationviewlistComponent implements OnInit, OnDestroy {
                           "    ชุดที่ " + data.meetingset_desc + 
                           "    ปีที่ " + data.meeting_year + 
                           "    ครั้งที่ " + data.meeting_time + 
-                          "    ( " + data.meetingterm_name +" )";
+                          "    " + data.meetingterm_name;
       this.MeetingDate = data.meeting_date;
     });
 

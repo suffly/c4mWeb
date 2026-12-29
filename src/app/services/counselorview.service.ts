@@ -37,6 +37,14 @@ export class CounselorviewService {
     );
   }
 
+  Getcounselorview_bySet(Counselorview: Counselorview): Observable<any> {
+    return this.http.post<Counselorview>(`${this.baseUrl}/Getcounselorview_bySet`, Counselorview).pipe(
+      map((CounselorviewData: Counselorview) => {
+        return CounselorviewData;
+      })
+    );
+  }
+
 
 
 

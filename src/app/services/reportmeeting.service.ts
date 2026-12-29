@@ -30,5 +30,13 @@ export class ReportmeetingService {
     return this.http.get(`${this.baseUrl}/Creatempreport/${counselor_id}`,{responseType: 'blob'});
   }
 
+  Createmeetingmplistreport(meeting_id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/Createmeetingmplistreport/${meeting_id}`,{responseType: 'blob'});
+  }
+
+  Createmeetingmplistchannelreport(meeting_id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/Createmeetingmplistchannelreport/${meeting_id}`,{responseType: 'blob'});
+  }
+
 
 }

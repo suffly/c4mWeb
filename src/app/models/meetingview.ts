@@ -7,6 +7,8 @@ export class Meetingview {
     meetingterm_name:string;
     meetingset_id:number;
     meetingset_desc:string;
+    meetingchannel_id:number;
+    meetingchannel_desc:string;
     meeting_year:number;
     meeting_time:number;
     count_consulation:number;
@@ -27,4 +29,7 @@ export class Meetingview {
     owener_name:string;
     progressstatus_id:number;
     progressstatus_name:string;
+
+    //notmapped
+    user_login:string;
 }

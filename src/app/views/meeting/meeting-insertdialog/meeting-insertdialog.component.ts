@@ -15,6 +15,8 @@ import { MeetingtypeService } from 'src/app/services/meetingtype.service';
 import { Meetingtype } from 'src/app/models/meetingtype';
 import { MeetingsetService } from 'src/app/services/meetingset.service';
 import { Meetingset } from 'src/app/models/meetingset';
+import { MeetingchannelService } from '@app/services/meetingchannel.service';
+import { Meetingchannel } from '@app/models/meetingchannel';
 import { Meetingview } from 'src/app/models/meetingview';
 import { Userprofile } from '@app/models/userprofile';
 
@@ -42,6 +44,7 @@ export class MeetingInsertdialogComponent implements OnInit {
     public MeetingtermService: MeetingtermService,
     public MeetingtypeService: MeetingtypeService,
     public MeetingsetService: MeetingsetService,
+    public MeetingchannelService: MeetingchannelService,
 
     @Inject(MAT_DIALOG_DATA) public MeetingViewModel: Meetingview,
   ) {}
@@ -61,6 +64,7 @@ export class MeetingInsertdialogComponent implements OnInit {
   MeetingtermModel : Meetingterm[];
   MeetingtypeModel : Meetingtype[];
   MeetingsetModel : Meetingset[];
+  MeetingchannelModel : Meetingchannel[];
   
   frmGrpAddMeeting : FormGroup;
   horizontalPosition: MatSnackBarHorizontalPosition = 'center';
@@ -75,6 +79,7 @@ export class MeetingInsertdialogComponent implements OnInit {
     this.frmGrpAddMeeting = this.formBuilder.group({
       ddltype: new FormControl({value: '', disabled: false}, [Validators.required]),
       ddlset: new FormControl({value: '', disabled: false}, [Validators.required]),
+      ddlchannel: new FormControl({value: '', disabled: false}, [Validators.required]),
       ddlyear: new FormControl({value: '', disabled: false}, [Validators.required]),
       ddlterm: new FormControl({value: '', disabled: false}, [Validators.required]),
       meetingtime: new FormControl({value: '', disabled: false}, [Validators.required, Validators.pattern(/^[0-9]\d*$/)]),
@@ -106,6 +111,10 @@ export class MeetingInsertdialogComponent implements OnInit {
     var Meetset = new Meetingset();
     this.MeetingsetService.GetMeetingSet(Meetset).subscribe(data => {this.MeetingsetModel = data
     });
+
+    var Meetchannel = new Meetingchannel();
+    this.MeetingchannelService.GetMeetingChannel(Meetchannel).subscribe(data => {this.MeetingchannelModel = data
+    });
     this.loading = false;
   }
 
@@ -129,12 +138,14 @@ export class MeetingInsertdialogComponent implements OnInit {
     meetingData.meetingtype_id  = this.frmGrpAddMeeting.controls.ddltype.value;
     meetingData.meetingterm_id  = this.frmGrpAddMeeting.controls.ddlterm.value;
     meetingData.meetingset_id   = this.frmGrpAddMeeting.controls.ddlset.value;
+    meetingData.meetingchannel_id   = this.frmGrpAddMeeting.controls.ddlchannel.value;
     meetingData.meeting_year    = this.frmGrpAddMeeting.controls.ddlyear.value;
     meetingData.meeting_time    = this.frmGrpAddMeeting.controls.meetingtime.value;
 
     if(this.MeetingViewModel.meeting_id == undefined)
     {
       meetingData.create_by = this.currentUser.user_id;
+      meetingData.user_login = this.currentUser.user_login;
 
       this.MeetingService.SaveMeeting(meetingData).subscribe(data => {
         if (data == 0) {this.showWarning('ไม่สามารถบันทึกข้อมูลการประชุมได้');}
@@ -144,6 +155,7 @@ export class MeetingInsertdialogComponent implements OnInit {
     else
     { 
       meetingData.update_by = this.currentUser.user_id;
+      meetingData.user_login = this.currentUser.user_login;
 
       (await this.MeetingService.UpdateMeeting(meetingData)).subscribe(data => {
         if (data == 0) {this.showWarning('ไม่สามารถแก้ไขข้อมูลการประชุม');}

@@ -18,7 +18,13 @@
         <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
             <ng-container matColumnDef="index">
                 <th mat-header-cell *matHeaderCellDef> ลำดับ </th>
-                <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}}
+                <!-- [Edited by Antigravity | 2026-12-24 18:20] เพิ่มแท็กปิด </td> ให้ครบถ้วน (โค้ดเดิม) -->
+                <!-- <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}} -->
+
+                <!-- [Added by Antigravity | 2026-12-24 18:20] เพิ่มแท็กปิด </td> ให้ครบถ้วน (โค้ดใหม่) -->
+                <td mat-cell *matCellDef="let element;let i = index"> {{i+(paginator.pageIndex * paginator.pageSize)+1}} </td>
+                <!-- [End Added by Antigravity | 2026-12-24 18:20] -->
+
             </ng-container>
             <ng-container matColumnDef="partylist_name">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> พรรคการเมือง </th>
