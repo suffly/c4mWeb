@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Observable, } from 'rxjs';
 import { startWith, map } from 'rxjs/operators';
-import { HttpEventType, HttpResponse ,HttpEvent} from '@angular/common/http';
+import { HttpEventType, HttpResponse, HttpEvent } from '@angular/common/http';
 
 import { ConsulationviewdetailComponent } from '../../consulationviewdetail/consulationviewdetail.component';
 
