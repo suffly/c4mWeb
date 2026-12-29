@@ -2,8 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@environments/environment';
 import { map } from 'rxjs/operators';
-import { Observable } from 'rxjs';
-import { reject } from 'lodash';
+// [Edited by Antigravity | 2026-12-29 16:43] เพิ่ม import lastValueFrom เพื่อแทนที่ .toPromise() ที่ถูก deprecate (โค้ดเดิม)
+// import { Observable } from 'rxjs';
+
+// [Added by Antigravity | 2026-12-29 16:43] import lastValueFrom จาก rxjs
+import { Observable, lastValueFrom } from 'rxjs';
+// [End Added by Antigravity | 2026-12-29 16:43]
+
 import { NavItem } from '@app/models/nav-item';
 
 @Injectable({
@@ -17,7 +22,13 @@ export class MenubyroleService {
 
   GetMenu_by_Role(inputData: NavItem) {
     const promise = new Promise<NavItem[]>((resolve, reject) => {
-      this.http.post<NavItem[]>(`${this.baseUrl}/GetMenu_by_Role/`, inputData).toPromise()
+      // [Edited by Antigravity | 2026-12-29 16:43] เปลี่ยน .toPromise() เป็น lastValueFrom(..., { defaultValue: undefined }) โดยคงการทำงานเดิมทุกประการ (โค้ดเดิม)
+      // this.http.post<NavItem[]>(`${this.baseUrl}/GetMenu_by_Role/`, inputData).toPromise()
+
+      // [Added by Antigravity | 2026-12-29 16:43] ใช้ lastValueFrom แทน .toPromise()
+      lastValueFrom(this.http.post<NavItem[]>(`${this.baseUrl}/GetMenu_by_Role/`, inputData), { defaultValue: undefined })
+      // [End Added by Antigravity | 2026-12-29 16:43]
+
         .then((res: any) => {
           res.map((outputData: NavItem[]) => {
             return outputData;

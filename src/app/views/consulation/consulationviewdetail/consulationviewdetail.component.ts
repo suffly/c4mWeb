@@ -5,7 +5,13 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Subject } from 'rxjs';
+// [Edited by Antigravity | 2026-12-29 16:43] เพิ่ม import lastValueFrom เพื่อแทนที่ .toPromise() ที่ถูก deprecate (โค้ดเดิม)
+// import { Subject } from 'rxjs';
+
+// [Added by Antigravity | 2026-12-29 16:43] import lastValueFrom จาก rxjs
+import { Subject, lastValueFrom } from 'rxjs';
+// [End Added by Antigravity | 2026-12-29 16:43]
+
 import { FileSaverService } from 'ngx-filesaver';
 import { DatePipe } from '@angular/common';
 
@@ -361,7 +367,13 @@ export class ConsulationviewdetailComponent implements OnInit, OnDestroy {
       data: {},
     });
 
-    dialogRef.afterClosed().toPromise().then(result => {
+    // [Edited by Antigravity | 2026-12-29 16:43] เปลี่ยน .toPromise() เป็น lastValueFrom(..., { defaultValue: undefined }) โดยคงการทำงานเดิมทุกประการ (โค้ดเดิม)
+    // dialogRef.afterClosed().toPromise().then(result => {
+
+    // [Added by Antigravity | 2026-12-29 16:43] ใช้ lastValueFrom แทน .toPromise()
+    lastValueFrom(dialogRef.afterClosed(), { defaultValue: undefined }).then(result => {
+    // [End Added by Antigravity | 2026-12-29 16:43]
+
       if(result == 1) {
         setTimeout(() => {
           this.loadAttach()}, 500);
