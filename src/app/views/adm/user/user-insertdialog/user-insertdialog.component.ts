@@ -38,9 +38,10 @@ interface DDLUserStatus {
 }
 
 @Component({
-  selector: 'app-user-insertdialog',
-  templateUrl: './user-insertdialog.component.html',
-  styleUrls: ['./user-insertdialog.component.css']
+    selector: 'app-user-insertdialog',
+    templateUrl: './user-insertdialog.component.html',
+    styleUrls: ['./user-insertdialog.component.css'],
+    standalone: false
 })
 export class UserInsertdialogComponent implements OnInit, AfterViewInit, OnDestroy {
 

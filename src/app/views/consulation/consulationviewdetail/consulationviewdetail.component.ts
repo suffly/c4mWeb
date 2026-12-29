@@ -43,9 +43,10 @@ import { Attachfiles } from '@app/models/attachfiles';
 
 
 @Component({
-  selector: 'app-consulationviewdetail',
-  templateUrl: './consulationviewdetail.component.html',
-  styleUrls: ['./consulationviewdetail.component.css']
+    selector: 'app-consulationviewdetail',
+    templateUrl: './consulationviewdetail.component.html',
+    styleUrls: ['./consulationviewdetail.component.css'],
+    standalone: false
 })
 export class ConsulationviewdetailComponent implements OnInit, OnDestroy {
 

@@ -11,9 +11,10 @@ import { ResponseService } from '@app/services/response.service';
 import { Response } from '@app/models/response';
 
 @Component({
-  selector: 'app-ppresponse',
-  templateUrl: './ppresponse.component.html',
-  styleUrls: ['./ppresponse.component.css']
+    selector: 'app-ppresponse',
+    templateUrl: './ppresponse.component.html',
+    styleUrls: ['./ppresponse.component.css'],
+    standalone: false
 })
 export class PpresponseComponent implements OnInit, OnDestroy {
   

@@ -7,9 +7,10 @@ import { AttachresService } from '@app/services/attachres.service';
 import { Attachres } from '@app/models/attachres';
 
 @Component({
-  selector: 'app-attachres-deletedialog',
-  templateUrl: './attachres-deletedialog.component.html',
-  styleUrls: ['./attachres-deletedialog.component.css']
+    selector: 'app-attachres-deletedialog',
+    templateUrl: './attachres-deletedialog.component.html',
+    styleUrls: ['./attachres-deletedialog.component.css'],
+    standalone: false
 })
 export class AttachresDeletedialogComponent implements OnInit {
 

@@ -16,9 +16,10 @@ import { Ministry } from '@app/models/ministry';
 
 
 @Component({
-  selector: 'app-gaconsultationviewlist',
-  templateUrl: './gaconsultationviewlist.component.html',
-  styleUrls: ['./gaconsultationviewlist.component.css']
+    selector: 'app-gaconsultationviewlist',
+    templateUrl: './gaconsultationviewlist.component.html',
+    styleUrls: ['./gaconsultationviewlist.component.css'],
+    standalone: false
 })
 export class GaconsultationviewlistComponent implements OnInit, OnDestroy {
 

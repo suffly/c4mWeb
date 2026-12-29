@@ -24,9 +24,10 @@ import { ResponseDeletedialogComponent } from '../response-deletedialog/response
 
 
 @Component({
-  selector: 'app-responselist',
-  templateUrl: './responselist.component.html',
-  styleUrls: ['./responselist.component.css']
+    selector: 'app-responselist',
+    templateUrl: './responselist.component.html',
+    styleUrls: ['./responselist.component.css'],
+    standalone: false
 })
 export class ResponselistComponent implements OnInit, OnDestroy {
 

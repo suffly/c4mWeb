@@ -15,9 +15,10 @@ import { AttachresService } from '@app/services/attachres.service';
 import { Attachres } from '@app/models/attachres';
 
 @Component({
-  selector: 'app-mpresponseviewdetail',
-  templateUrl: './mpresponseviewdetail.component.html',
-  styleUrls: ['./mpresponseviewdetail.component.css']
+    selector: 'app-mpresponseviewdetail',
+    templateUrl: './mpresponseviewdetail.component.html',
+    styleUrls: ['./mpresponseviewdetail.component.css'],
+    standalone: false
 })
 export class MpresponseviewdetailComponent implements OnInit, OnDestroy {
 

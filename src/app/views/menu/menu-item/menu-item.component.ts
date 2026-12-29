@@ -6,9 +6,10 @@ import { NavItem } from '@app/models/nav-item';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-menu-item',
-  templateUrl: './menu-item.component.html',
-  styleUrls: ['./menu-item.component.css']
+    selector: 'app-menu-item',
+    templateUrl: './menu-item.component.html',
+    styleUrls: ['./menu-item.component.css'],
+    standalone: false
 })
 export class MenuItemComponent implements OnInit  {
 

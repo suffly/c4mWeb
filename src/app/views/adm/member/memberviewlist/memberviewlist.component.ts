@@ -12,9 +12,10 @@ import { CounselorService } from '@app/services/counselor.service';
 import { Member } from '@app/models/member';
 
 @Component({
-  selector: 'app-memberviewlist',
-  templateUrl: './memberviewlist.component.html',
-  styleUrls: ['./memberviewlist.component.css']
+    selector: 'app-memberviewlist',
+    templateUrl: './memberviewlist.component.html',
+    styleUrls: ['./memberviewlist.component.css'],
+    standalone: false
 })
 export class MemberviewlistComponent implements OnInit, OnDestroy {
 

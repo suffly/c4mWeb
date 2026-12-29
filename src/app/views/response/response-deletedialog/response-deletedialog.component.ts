@@ -7,9 +7,10 @@ import { ResponseService } from '@app/services/response.service';
 import { Response } from '@app/models/response';
 
 @Component({
-  selector: 'app-response-deletedialog',
-  templateUrl: './response-deletedialog.component.html',
-  styleUrls: ['./response-deletedialog.component.css']
+    selector: 'app-response-deletedialog',
+    templateUrl: './response-deletedialog.component.html',
+    styleUrls: ['./response-deletedialog.component.css'],
+    standalone: false
 })
 export class ResponseDeletedialogComponent implements OnInit {
   

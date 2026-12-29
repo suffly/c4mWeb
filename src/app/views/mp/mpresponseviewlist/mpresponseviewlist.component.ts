@@ -11,9 +11,10 @@ import { ResponseService } from '@app/services/response.service';
 import { Response } from '@app/models/response';
 
 @Component({
-  selector: 'app-mpresponseviewlist',
-  templateUrl: './mpresponseviewlist.component.html',
-  styleUrls: ['./mpresponseviewlist.component.css']
+    selector: 'app-mpresponseviewlist',
+    templateUrl: './mpresponseviewlist.component.html',
+    styleUrls: ['./mpresponseviewlist.component.css'],
+    standalone: false
 })
 export class MpresponseviewlistComponent implements OnInit, OnDestroy {
 

@@ -18,9 +18,10 @@ import { Ministry } from '@app/models/ministry';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-ministry-insertdialog',
-  templateUrl: './ministry-insertdialog.component.html',
-  styleUrls: ['./ministry-insertdialog.component.css']
+    selector: 'app-ministry-insertdialog',
+    templateUrl: './ministry-insertdialog.component.html',
+    styleUrls: ['./ministry-insertdialog.component.css'],
+    standalone: false
 })
 export class MinistryInsertdialogComponent implements OnInit, OnDestroy {
 

@@ -8,9 +8,10 @@ import { Consulationministry } from '@app/models/consulationministry';
 import { Consulationministryview } from '@app/models/consulationministryview';
 
 @Component({
-  selector: 'app-consulationministry-deletedialog',
-  templateUrl: './consulationministry-deletedialog.component.html',
-  styleUrls: ['./consulationministry-deletedialog.component.css']
+    selector: 'app-consulationministry-deletedialog',
+    templateUrl: './consulationministry-deletedialog.component.html',
+    styleUrls: ['./consulationministry-deletedialog.component.css'],
+    standalone: false
 })
 export class ConsulationministryDeletedialogComponent implements OnInit {
 

@@ -14,9 +14,10 @@ import { ResponseInsertdialogComponent } from '@app/views/response/response-inse
 import { ResponseDeletedialogComponent } from '@app/views/response/response-deletedialog/response-deletedialog.component';
 
 @Component({
-  selector: 'app-garesponseviewlist',
-  templateUrl: './garesponseviewlist.component.html',
-  styleUrls: ['./garesponseviewlist.component.css']
+    selector: 'app-garesponseviewlist',
+    templateUrl: './garesponseviewlist.component.html',
+    styleUrls: ['./garesponseviewlist.component.css'],
+    standalone: false
 })
 export class GaresponseviewlistComponent implements OnInit, OnDestroy {
 

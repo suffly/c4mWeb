@@ -28,9 +28,10 @@ interface DDLMeetingYear {
 }
 
 @Component({
-  selector: 'app-report-insertdialog',
-  templateUrl: './report-insertdialog.component.html',
-  styleUrls: ['./report-insertdialog.component.css']
+    selector: 'app-report-insertdialog',
+    templateUrl: './report-insertdialog.component.html',
+    styleUrls: ['./report-insertdialog.component.css'],
+    standalone: false
 })
 export class ReportInsertdialogComponent implements OnInit  {
 

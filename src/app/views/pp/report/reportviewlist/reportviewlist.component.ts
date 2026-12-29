@@ -19,9 +19,10 @@ import { Summaryreportview } from '@app/models/summaryreportview';
 
 
 @Component({
-  selector: 'app-reportviewlist',
-  templateUrl: './reportviewlist.component.html',
-  styleUrls: ['./reportviewlist.component.css']
+    selector: 'app-reportviewlist',
+    templateUrl: './reportviewlist.component.html',
+    styleUrls: ['./reportviewlist.component.css'],
+    standalone: false
 })
 export class ReportviewlistComponent implements OnInit, OnDestroy {
 

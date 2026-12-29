@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'thaidate'
+    name: 'thaidate',
+    standalone: false
 })
 export class ThaidatePipe implements PipeTransform {
 

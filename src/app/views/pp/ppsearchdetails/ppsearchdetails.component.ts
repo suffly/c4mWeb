@@ -20,9 +20,10 @@ import { Attach } from '@app/models/attach';
 
 
 @Component({
-  selector: 'app-ppsearchdetails',
-  templateUrl: './ppsearchdetails.component.html',
-  styleUrls: ['./ppsearchdetails.component.css']
+    selector: 'app-ppsearchdetails',
+    templateUrl: './ppsearchdetails.component.html',
+    styleUrls: ['./ppsearchdetails.component.css'],
+    standalone: false
 })
 export class PpsearchdetailsComponent implements OnInit, OnDestroy  {
 

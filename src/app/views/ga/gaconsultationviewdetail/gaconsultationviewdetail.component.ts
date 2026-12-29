@@ -25,9 +25,10 @@ import { Attachfiles } from '@app/models/attachfiles';
 
 
 @Component({
-  selector: 'app-gaconsultationviewdetail',
-  templateUrl: './gaconsultationviewdetail.component.html',
-  styleUrls: ['./gaconsultationviewdetail.component.css']
+    selector: 'app-gaconsultationviewdetail',
+    templateUrl: './gaconsultationviewdetail.component.html',
+    styleUrls: ['./gaconsultationviewdetail.component.css'],
+    standalone: false
 })
 export class GaconsultationviewdetailComponent implements OnInit, OnDestroy {
 

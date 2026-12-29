@@ -19,9 +19,10 @@ import { Consulationprovince } from '@app/models/consulationprovince';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-consulationprovince-insertdialog',
-  templateUrl: './consulationprovince-insertdialog.component.html',
-  styleUrls: ['./consulationprovince-insertdialog.component.css']
+    selector: 'app-consulationprovince-insertdialog',
+    templateUrl: './consulationprovince-insertdialog.component.html',
+    styleUrls: ['./consulationprovince-insertdialog.component.css'],
+    standalone: false
 })
 export class ConsulationprovinceInsertdialogComponent implements OnInit,AfterViewInit, OnDestroy {
 

@@ -13,9 +13,10 @@ import { Costcenter } from '@app/models/costcenter';
 import { CostcenterInsertdialogComponent } from '../costcenter-insertdialog/costcenter-insertdialog.component';
 
 @Component({
-  selector: 'app-costcenterviewlist',
-  templateUrl: './costcenterviewlist.component.html',
-  styleUrls: ['./costcenterviewlist.component.css']
+    selector: 'app-costcenterviewlist',
+    templateUrl: './costcenterviewlist.component.html',
+    styleUrls: ['./costcenterviewlist.component.css'],
+    standalone: false
 })
 export class CostcenterviewlistComponent implements OnInit, OnDestroy {
   

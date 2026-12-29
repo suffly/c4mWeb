@@ -9,9 +9,10 @@ import { Meeting } from 'src/app/models/meeting';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-meeting-deletedialog',
-  templateUrl: './meeting-deletedialog.component.html',
-  styleUrls: ['./meeting-deletedialog.component.css']
+    selector: 'app-meeting-deletedialog',
+    templateUrl: './meeting-deletedialog.component.html',
+    styleUrls: ['./meeting-deletedialog.component.css'],
+    standalone: false
 })
 export class MeetingDeletedialogComponent implements OnInit {
 

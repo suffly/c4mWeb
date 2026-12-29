@@ -19,9 +19,10 @@ import { ApprovedPublicdialogComponent } from '../approved-publicdialog/approved
 
 
 @Component({
-  selector: 'app-approvedviewlist',
-  templateUrl: './approvedviewlist.component.html',
-  styleUrls: ['./approvedviewlist.component.css']
+    selector: 'app-approvedviewlist',
+    templateUrl: './approvedviewlist.component.html',
+    styleUrls: ['./approvedviewlist.component.css'],
+    standalone: false
 })
 export class ApprovedviewlistComponent implements OnInit, OnDestroy {
 

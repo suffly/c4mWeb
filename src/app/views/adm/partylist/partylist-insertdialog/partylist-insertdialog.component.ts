@@ -23,9 +23,10 @@ import { Counselordivision } from '@app/models/counselordivision';
 
 
 @Component({
-  selector: 'app-partylist-insertdialog',
-  templateUrl: './partylist-insertdialog.component.html',
-  styleUrls: ['./partylist-insertdialog.component.css']
+    selector: 'app-partylist-insertdialog',
+    templateUrl: './partylist-insertdialog.component.html',
+    styleUrls: ['./partylist-insertdialog.component.css'],
+    standalone: false
 })
 export class PartylistInsertdialogComponent implements OnInit, OnDestroy {
 

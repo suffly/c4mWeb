@@ -14,9 +14,10 @@ import { Summaryreport } from '@app/models/summaryreport';
 import { PpsearchComponent } from '../../ppsearch/ppsearch.component';
 
 @Component({
-  selector: 'app-report-downloaddialog',
-  templateUrl: './report-downloaddialog.component.html',
-  styleUrls: ['./report-downloaddialog.component.css']
+    selector: 'app-report-downloaddialog',
+    templateUrl: './report-downloaddialog.component.html',
+    styleUrls: ['./report-downloaddialog.component.css'],
+    standalone: false
 })
 export class ReportDownloaddialogComponent implements OnInit  {
 

@@ -13,9 +13,10 @@ import { CounselorviewService } from '@app/services/counselorview.service';
 import { Counselorview } from '@app/models/counselorview';
 
 @Component({
-  selector: 'app-counselorsviewlist',
-  templateUrl: './counselorsviewlist.component.html',
-  styleUrls: ['./counselorsviewlist.component.css']
+    selector: 'app-counselorsviewlist',
+    templateUrl: './counselorsviewlist.component.html',
+    styleUrls: ['./counselorsviewlist.component.css'],
+    standalone: false
 })
 export class CounselorsviewlistComponent implements OnInit, OnDestroy {
 

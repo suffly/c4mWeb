@@ -13,9 +13,10 @@ import { Ministry } from '@app/models/ministry';
 import { MinistryInsertdialogComponent } from '../ministry-insertdialog/ministry-insertdialog.component';
 
 @Component({
-  selector: 'app-ministryviewlist',
-  templateUrl: './ministryviewlist.component.html',
-  styleUrls: ['./ministryviewlist.component.css']
+    selector: 'app-ministryviewlist',
+    templateUrl: './ministryviewlist.component.html',
+    styleUrls: ['./ministryviewlist.component.css'],
+    standalone: false
 })
 export class MinistryviewlistComponent implements OnInit, OnDestroy {
 

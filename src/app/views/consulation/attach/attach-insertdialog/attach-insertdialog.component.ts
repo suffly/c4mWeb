@@ -18,9 +18,10 @@ import { Userprofile } from '@app/models/userprofile';
 
 
 @Component({
-  selector: 'app-attach-insertdialog',
-  templateUrl: './attach-insertdialog.component.html',
-  styleUrls: ['./attach-insertdialog.component.css']
+    selector: 'app-attach-insertdialog',
+    templateUrl: './attach-insertdialog.component.html',
+    styleUrls: ['./attach-insertdialog.component.css'],
+    standalone: false
 })
 export class AttachInsertdialogComponent implements OnInit {
 

@@ -14,9 +14,10 @@ import { UserInsertdialogComponent } from '../user-insertdialog/user-insertdialo
 
 
 @Component({
-  selector: 'app-userviewlist',
-  templateUrl: './userviewlist.component.html',
-  styleUrls: ['./userviewlist.component.css']
+    selector: 'app-userviewlist',
+    templateUrl: './userviewlist.component.html',
+    styleUrls: ['./userviewlist.component.css'],
+    standalone: false
 })
 export class UserviewlistComponent implements OnInit, OnDestroy {
 

@@ -14,9 +14,10 @@ import { UserprofileService } from '@app/services/userprofile.service';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-approved-editdialog',
-  templateUrl: './approved-editdialog.component.html',
-  styleUrls: ['./approved-editdialog.component.css']
+    selector: 'app-approved-editdialog',
+    templateUrl: './approved-editdialog.component.html',
+    styleUrls: ['./approved-editdialog.component.css'],
+    standalone: false
 })
 export class ApprovedEditdialogComponent {
 

@@ -18,9 +18,10 @@ import { Costcenter } from '@app/models/costcenter';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-costcenter-insertdialog',
-  templateUrl: './costcenter-insertdialog.component.html',
-  styleUrls: ['./costcenter-insertdialog.component.css']
+    selector: 'app-costcenter-insertdialog',
+    templateUrl: './costcenter-insertdialog.component.html',
+    styleUrls: ['./costcenter-insertdialog.component.css'],
+    standalone: false
 })
 export class CostcenterInsertdialogComponent implements OnInit, OnDestroy {
 

@@ -31,9 +31,10 @@ import { Subtopictype } from '@app/models/subtopictype';
 // import { Province } from '@app/models/province';
 
 @Component({
-  selector: 'app-consulation-insertdialog',
-  templateUrl: './consulation-insertdialog.component.html',
-  styleUrls: ['./consulation-insertdialog.component.css']
+    selector: 'app-consulation-insertdialog',
+    templateUrl: './consulation-insertdialog.component.html',
+    styleUrls: ['./consulation-insertdialog.component.css'],
+    standalone: false
 })
 export class ConsulationInsertdialogComponent implements OnInit {
 

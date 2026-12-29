@@ -31,9 +31,10 @@ import { AttachresService } from '@app/services/attachres.service';
 import { Attachres } from '@app/models/attachres';
 
 @Component({
-  selector: 'app-responsedetail',
-  templateUrl: './responsedetail.component.html',
-  styleUrls: ['./responsedetail.component.css']
+    selector: 'app-responsedetail',
+    templateUrl: './responsedetail.component.html',
+    styleUrls: ['./responsedetail.component.css'],
+    standalone: false
 })
 export class ResponsedetailComponent implements OnInit, OnDestroy {
   

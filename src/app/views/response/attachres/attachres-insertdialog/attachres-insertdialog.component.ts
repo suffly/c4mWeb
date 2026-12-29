@@ -16,9 +16,10 @@ import { Attachres } from '@app/models/attachres';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-attachres-insertdialog',
-  templateUrl: './attachres-insertdialog.component.html',
-  styleUrls: ['./attachres-insertdialog.component.css']
+    selector: 'app-attachres-insertdialog',
+    templateUrl: './attachres-insertdialog.component.html',
+    styleUrls: ['./attachres-insertdialog.component.css'],
+    standalone: false
 })
 export class AttachresInsertdialogComponent implements OnInit{
 

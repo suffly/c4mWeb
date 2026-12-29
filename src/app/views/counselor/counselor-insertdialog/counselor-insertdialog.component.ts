@@ -21,9 +21,10 @@ import { ConsulationService } from '@app/services/consulation.service';
 import { Userprofile } from '@app/models/userprofile';
 
 @Component({
-  selector: 'app-counselor-insertdialog',
-  templateUrl: './counselor-insertdialog.component.html',
-  styleUrls: ['./counselor-insertdialog.component.css']
+    selector: 'app-counselor-insertdialog',
+    templateUrl: './counselor-insertdialog.component.html',
+    styleUrls: ['./counselor-insertdialog.component.css'],
+    standalone: false
 })
 export class CounselorInsertdialogComponent implements OnInit, AfterViewInit, OnDestroy {
 

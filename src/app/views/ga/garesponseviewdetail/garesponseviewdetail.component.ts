@@ -23,9 +23,10 @@ import { Attachres } from '@app/models/attachres';
 import { AttachresInsertdialogComponent } from '@app/views/response/attachres/attachres-insertdialog/attachres-insertdialog.component';
 
 @Component({
-  selector: 'app-garesponseviewdetail',
-  templateUrl: './garesponseviewdetail.component.html',
-  styleUrls: ['./garesponseviewdetail.component.css']
+    selector: 'app-garesponseviewdetail',
+    templateUrl: './garesponseviewdetail.component.html',
+    styleUrls: ['./garesponseviewdetail.component.css'],
+    standalone: false
 })
 export class GaresponseviewdetailComponent implements OnInit, OnDestroy {
 

@@ -7,9 +7,10 @@ import { SummaryreportService } from '@app/services/summaryreport.service';
 import { Summaryreport } from '@app/models/summaryreport';
 
 @Component({
-  selector: 'app-report-deletedialog',
-  templateUrl: './report-deletedialog.component.html',
-  styleUrls: ['./report-deletedialog.component.css']
+    selector: 'app-report-deletedialog',
+    templateUrl: './report-deletedialog.component.html',
+    styleUrls: ['./report-deletedialog.component.css'],
+    standalone: false
 })
 export class ReportDeletedialogComponent implements OnInit {
 

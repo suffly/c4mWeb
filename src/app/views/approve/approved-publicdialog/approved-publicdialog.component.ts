@@ -16,9 +16,10 @@ import { Userprofile } from '@app/models/userprofile';
 
 
 @Component({
-  selector: 'app-approved-publicdialog',
-  templateUrl: './approved-publicdialog.component.html',
-  styleUrls: ['./approved-publicdialog.component.css']
+    selector: 'app-approved-publicdialog',
+    templateUrl: './approved-publicdialog.component.html',
+    styleUrls: ['./approved-publicdialog.component.css'],
+    standalone: false
 })
 export class ApprovedPublicdialogComponent {
 

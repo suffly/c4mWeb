@@ -24,9 +24,10 @@ import { Attach } from '@app/models/attach';
 import { Attachfiles } from '@app/models/attachfiles';
 
 @Component({
-  selector: 'app-mpconsultationviewdetail',
-  templateUrl: './mpconsultationviewdetail.component.html',
-  styleUrls: ['./mpconsultationviewdetail.component.css']
+    selector: 'app-mpconsultationviewdetail',
+    templateUrl: './mpconsultationviewdetail.component.html',
+    styleUrls: ['./mpconsultationviewdetail.component.css'],
+    standalone: false
 })
 export class MpconsultationviewdetailComponent implements OnInit, OnDestroy {
 

@@ -19,9 +19,10 @@ import { CounselorDeletedialogComponent } from '../counselor-deletedialog/counse
 
 
 @Component({
-  selector: 'app-counselorviewlist',
-  templateUrl: './counselorviewlist.component.html',
-  styleUrls: ['./counselorviewlist.component.css']
+    selector: 'app-counselorviewlist',
+    templateUrl: './counselorviewlist.component.html',
+    styleUrls: ['./counselorviewlist.component.css'],
+    standalone: false
 })
 export class CounselorviewlistComponent implements OnInit, OnDestroy {
 

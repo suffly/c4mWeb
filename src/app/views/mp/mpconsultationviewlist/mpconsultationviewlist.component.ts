@@ -19,9 +19,10 @@ import { ReportmeetingService } from '@app/services/reportmeeting.service';
 
 
 @Component({
-  selector: 'app-mpconsultationviewlist',
-  templateUrl: './mpconsultationviewlist.component.html',
-  styleUrls: ['./mpconsultationviewlist.component.css']
+    selector: 'app-mpconsultationviewlist',
+    templateUrl: './mpconsultationviewlist.component.html',
+    styleUrls: ['./mpconsultationviewlist.component.css'],
+    standalone: false
 })
 export class MpconsultationviewlistComponent implements OnInit, OnDestroy {
 

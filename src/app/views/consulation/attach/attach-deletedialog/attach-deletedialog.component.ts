@@ -8,9 +8,10 @@ import { Attach } from '@app/models/attach';
 
 
 @Component({
-  selector: 'app-attach-deletedialog',
-  templateUrl: './attach-deletedialog.component.html',
-  styleUrls: ['./attach-deletedialog.component.css']
+    selector: 'app-attach-deletedialog',
+    templateUrl: './attach-deletedialog.component.html',
+    styleUrls: ['./attach-deletedialog.component.css'],
+    standalone: false
 })
 export class AttachDeletedialogComponent implements OnInit {
 

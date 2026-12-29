@@ -13,9 +13,10 @@ import { Partylistview } from '@app/models/partylistview';
 import { PartylistInsertdialogComponent } from '../partylist-insertdialog/partylist-insertdialog.component';
 
 @Component({
-  selector: 'app-partylistviewlist',
-  templateUrl: './partylistviewlist.component.html',
-  styleUrls: ['./partylistviewlist.component.css']
+    selector: 'app-partylistviewlist',
+    templateUrl: './partylistviewlist.component.html',
+    styleUrls: ['./partylistviewlist.component.css'],
+    standalone: false
 })
 export class PartylistviewlistComponent implements OnInit, OnDestroy{
 

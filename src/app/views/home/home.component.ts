@@ -40,9 +40,10 @@ import { Counselorview } from 'src/app/models/counselorview';
 
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css']
+    selector: 'app-home',
+    templateUrl: './home.component.html',
+    styleUrls: ['./home.component.css'],
+    standalone: false
 })
 //-- set value for select search AfterViewInit, OnDestroy
 export class HomeComponent implements OnInit {

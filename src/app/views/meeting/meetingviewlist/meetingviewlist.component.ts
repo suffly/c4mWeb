@@ -16,9 +16,10 @@ import { MeetingDownloaddialogComponent } from '../meeting-downloaddialog/meetin
 
 
 @Component({
-  selector: 'app-meetingviewlist',
-  templateUrl: './meetingviewlist.component.html',
-  styleUrls: ['./meetingviewlist.component.css']
+    selector: 'app-meetingviewlist',
+    templateUrl: './meetingviewlist.component.html',
+    styleUrls: ['./meetingviewlist.component.css'],
+    standalone: false
 })
 export class MeetingviewlistComponent implements OnInit, OnDestroy {
 

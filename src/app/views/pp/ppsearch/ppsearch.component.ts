@@ -14,9 +14,10 @@ import { ReportDownloaddialogComponent } from '../report/report-downloaddialog/r
 
 
 @Component({
-  selector: 'app-ppsearch',
-  templateUrl: './ppsearch.component.html',
-  styleUrls: ['./ppsearch.component.css']
+    selector: 'app-ppsearch',
+    templateUrl: './ppsearch.component.html',
+    styleUrls: ['./ppsearch.component.css'],
+    standalone: false
 })
 export class PpsearchComponent implements OnInit, OnDestroy {
 

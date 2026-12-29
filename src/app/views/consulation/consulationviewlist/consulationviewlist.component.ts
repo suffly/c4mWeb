@@ -18,9 +18,10 @@ import { ConsulationInsertdialogComponent } from '../consulation-insertdialog/co
 import { ConsulationDeletedialogComponent } from '../consulation-deletedialog/consulation-deletedialog.component';
 
 @Component({
-  selector: 'app-consulationviewlist',
-  templateUrl: './consulationviewlist.component.html',
-  styleUrls: ['./consulationviewlist.component.css']
+    selector: 'app-consulationviewlist',
+    templateUrl: './consulationviewlist.component.html',
+    styleUrls: ['./consulationviewlist.component.css'],
+    standalone: false
 })
 export class ConsulationviewlistComponent implements OnInit, OnDestroy {
 

@@ -16,9 +16,10 @@ import { MeetingviewlistComponent } from '../meetingviewlist/meetingviewlist.com
 import { ReportmeetingService } from '@app/services/reportmeeting.service';
 
 @Component({
-  selector: 'app-meeting-downloaddialog',
-  templateUrl: './meeting-downloaddialog.component.html',
-  styleUrls: ['./meeting-downloaddialog.component.css']
+    selector: 'app-meeting-downloaddialog',
+    templateUrl: './meeting-downloaddialog.component.html',
+    styleUrls: ['./meeting-downloaddialog.component.css'],
+    standalone: false
 })
 export class MeetingDownloaddialogComponent implements OnInit {
 

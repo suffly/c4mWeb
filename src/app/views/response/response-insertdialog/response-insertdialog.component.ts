@@ -16,9 +16,10 @@ import { Userprofile } from '@app/models/userprofile';
 import { ResponselistComponent } from '../responselist/responselist.component';
 
 @Component({
-  selector: 'app-response-insertdialog',
-  templateUrl: './response-insertdialog.component.html',
-  styleUrls: ['./response-insertdialog.component.css']
+    selector: 'app-response-insertdialog',
+    templateUrl: './response-insertdialog.component.html',
+    styleUrls: ['./response-insertdialog.component.css'],
+    standalone: false
 })
 export class ResponseInsertdialogComponent implements OnInit {
 

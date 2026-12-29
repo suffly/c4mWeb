@@ -14,9 +14,10 @@ import { Response } from '@app/models/response';
 import { AttachresService } from '@app/services/attachres.service';
 import { Attachres } from '@app/models/attachres';
 @Component({
-  selector: 'app-ppresponsedetail',
-  templateUrl: './ppresponsedetail.component.html',
-  styleUrls: ['./ppresponsedetail.component.css']
+    selector: 'app-ppresponsedetail',
+    templateUrl: './ppresponsedetail.component.html',
+    styleUrls: ['./ppresponsedetail.component.css'],
+    standalone: false
 })
 export class PpresponsedetailComponent implements OnInit, OnDestroy {
 
