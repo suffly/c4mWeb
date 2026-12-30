@@ -208,7 +208,8 @@ export class UserInsertdialogComponent implements OnInit, AfterViewInit, OnDestr
       (await this.UserprofileService.Updateuserprofile(userprofileData)).subscribe(data => {
         if(data == 0) {this.showWarning('ไม่สามารถแก้ไขผู้ใช้งานได้');}
         else {this.showSuccess('แก้ไขผู้ใช้งานเรียบร้อย');
-          localStorage.setItem(this.CURRENT_USER, JSON.stringify(userprofileData));
+          // [Edited by Antigravity | 2026-12-30 10:46] ยกเลิกการเขียนทับ localStorage['currentUser'] ด้วยข้อมูลผู้ใช้ที่ถูกแก้ไข เพื่อป้องกัน session ถูกทับและป้องกันรหัสผ่าน plaintext รั่วลง localStorage (โค้ดเดิม)
+          // localStorage.setItem(this.CURRENT_USER, JSON.stringify(userprofileData));
         }
       });
     }

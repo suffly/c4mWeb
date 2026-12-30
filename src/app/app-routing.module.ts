@@ -48,7 +48,8 @@ const routes: Routes = [
   {path: 'searchresponse', component: PpresponseComponent},
   {path: 'searchresdetail', component: PpresponsedetailComponent},
 
-  {path: '', component: HomeComponent, canActivate: [AuthGuard]},
+  // [Edited by Antigravity | 2026-12-30 10:46] ปิด route path '' ที่ซ้ำซ้อนกับบรรทัดที่ 40 (โค้ดเดิม)
+  // {path: '', component: HomeComponent, canActivate: [AuthGuard]},
   {path: 'home', component: HomeComponent, canActivate: [AuthGuard]},
   
   {path: 'meeting', component:MeetingviewlistComponent, canActivate: [AuthGuard], data: {allowedRoles: ['6','7','8','9']}},
@@ -77,6 +78,10 @@ const routes: Routes = [
   {path: 'costcenterlist', component:CostcenterviewlistComponent, canActivate: [AuthGuard], data: {allowedRoles: ['9']}},
   {path: 'ministrylist', component:MinistryviewlistComponent, canActivate: [AuthGuard], data: {allowedRoles: ['9']}},
   {path: 'partylist', component:PartylistviewlistComponent, canActivate: [AuthGuard], data: {allowedRoles: ['9']}},
+
+  // [Added by Antigravity | 2026-12-30 10:46] เพิ่ม wildcard route เพื่อส่งกลับไปหน้า /login เมื่อเข้า URL ที่ไม่มีในระบบ
+  {path: '**', redirectTo: 'login'}
+  // [End Added by Antigravity | 2026-12-30 10:46]
 
 ];
 

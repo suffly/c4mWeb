@@ -3,7 +3,13 @@
     <div class="assert-row" >
         <table>
             <tr>
-              <th><span [innerHtml]="headCounselor"></span></th>
+              <!-- [Edited by Antigravity | 2026-12-30 10:46] เปลี่ยนจาก [innerHtml] เป็น interpolation เพื่อลดความเสี่ยง HTML Injection/XSS (โค้ดเดิม) -->
+              <!-- <th><span [innerHtml]="headCounselor"></span></th> -->
+
+              <!-- [Added by Antigravity | 2026-12-30 10:46] แสดงผลข้อความด้วย interpolation แทน [innerHtml] -->
+              <th><span>{{headCounselor}}</span></th>
+              <!-- [End Added by Antigravity | 2026-12-30 10:46] -->
+
               <th>
                   <div align="right">
                     <button class="btn" style="background-color:rgb(44, 44, 196);color:white;" (click)="downloadMpReport()"> สรุปข้อปรึกษาหารือ </button>

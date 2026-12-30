@@ -10,6 +10,10 @@ import { finalize, catchError, switchMap, filter, take } from "rxjs/operators";
 import { Router } from '@angular/router';
 import { AuthService } from '@app/services/authen/auth.service';
 import { Userprofile } from '@app/models/userprofile';
+// [Added by Antigravity | 2026-12-30 10:46] import environment เพื่อตรวจสอบโดเมน API ก่อนแนบ Authorization Header
+import { environment } from '@environments/environment';
+// [End Added by Antigravity | 2026-12-30 10:46]
+
 
 @Injectable()
 export class HttpErrorInterceptor implements HttpInterceptor {
@@ -67,7 +71,17 @@ export class HttpErrorInterceptor implements HttpInterceptor {
   }
 
   private addTokenToRequest(request: HttpRequest<any>, token: string): HttpRequest<any> {
+    // [Edited by Antigravity | 2026-12-30 10:46] แนบ Authorization Header เฉพาะเมื่อมี token และ URL เป็น API ของระบบเท่านั้น (โค้ดเดิม)
+    // return request.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+
+    // [Added by Antigravity | 2026-12-30 10:46] ตรวจสอบโดเมน API และค่า token ไม่ว่างก่อนแนบ Header
+    const isApiUrl = request.url.startsWith(environment.apiURL) || request.url.startsWith(environment.apiURLAuthen);
+    if (!isApiUrl || !token) {
+      return request;
+    }
     return request.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+    // [End Added by Antigravity | 2026-12-30 10:46]
+
   }
 
   private handle401Error(request: HttpRequest<any>, next: HttpHandler) {
@@ -97,13 +111,24 @@ export class HttpErrorInterceptor implements HttpInterceptor {
           })
         );
     } else {
-      this.isRefreshingToken = false;
+      // [Edited by Antigravity | 2026-12-30 10:46] แก้ Race Condition ไม่รีเซ็ต isRefreshingToken ก่อน refresh เสร็จ และกรอง token ที่เป็นค่าว่างออก (โค้ดเดิม)
+      // this.isRefreshingToken = false;
+      // return this.tokenSubject
+      //   .pipe(filter(token => token != null),
+      //     take(1),
+      //     switchMap(token => {
+      //       return next.handle(this.addTokenToRequest(request, token));
+      //     }));
+
+      // [Added by Antigravity | 2026-12-30 10:46] รอ token ใหม่ที่ไม่เป็นค่าว่างก่อนส่ง request ซ้ำ
       return this.tokenSubject
-        .pipe(filter(token => token != null),
+        .pipe(filter(token => !!token),
           take(1),
           switchMap(token => {
             return next.handle(this.addTokenToRequest(request, token));
           }));
+      // [End Added by Antigravity | 2026-12-30 10:46]
+
     }
   }
 }

@@ -25,8 +25,15 @@
                     <div class="form-group">
                         <mat-form-field appearance="fill">
                             <mat-label>user_password</mat-label>
-                            <input matInput #userpassword type="text" formControlName="user_password" placeholder="user_password" 
+                            <!-- [Edited by Antigravity | 2026-12-30 10:46] เปลี่ยนช่องกรอกรหัสผ่านจาก type="text" เป็น type="password" และปิด autofill เพื่อไม่ให้แสดงรหัสผ่านเป็นข้อความธรรมดา (โค้ดเดิม) -->
+                            <!-- <input matInput #userpassword type="text" formControlName="user_password" placeholder="user_password" 
+                            [(ngModel)]="this.UserprofileModel.user_password"> -->
+
+                            <!-- [Added by Antigravity | 2026-12-30 10:46] ใช้ type="password" และ autocomplete="new-password" -->
+                            <input matInput #userpassword type="password" autocomplete="new-password" formControlName="user_password" placeholder="user_password" 
                             [(ngModel)]="this.UserprofileModel.user_password">
+                            <!-- [End Added by Antigravity | 2026-12-30 10:46] -->
+
                             <mat-error *ngIf="frmGrpAddUser.controls.user_password.hasError('required')">กรุณา user_password</mat-error>
                         </mat-form-field>
                     </div>

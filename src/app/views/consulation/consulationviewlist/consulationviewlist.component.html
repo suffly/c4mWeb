@@ -8,7 +8,13 @@
 
 <div class="card-body assert-row">
     <div class="assert-row">
-        <span [innerHtml]="headMeeting">  </span>
+        <!-- [Edited by Antigravity | 2026-12-30 10:46] เปลี่ยนจาก [innerHtml] เป็น interpolation เพื่อลดความเสี่ยง HTML Injection/XSS (โค้ดเดิม) -->
+        <!-- <span [innerHtml]="headMeeting">  </span> -->
+
+        <!-- [Added by Antigravity | 2026-12-30 10:46] แสดงผลข้อความด้วย interpolation แทน [innerHtml] -->
+        <span>{{headMeeting}}</span>
+        <!-- [End Added by Antigravity | 2026-12-30 10:46] -->
+
         <span > วันที่ {{MeetingDate.toString()|thaidate:'medium'}}</span>
         <!-- &nbsp;&nbsp;การ{{MeetingModel.meetingtype_name}} &nbsp;&nbsp;
         ชุดที่ {{MeetingModel.meetingset_desc}} &nbsp;&nbsp;
@@ -18,7 +24,13 @@
         วันที่ {{MeetingModel.meeting_date.toString()|thaidate:'medium'}} -->
     </div>
     <div class="assert-row">
-        <span [innerHtml]="headCounselor">  </span>
+        <!-- [Edited by Antigravity | 2026-12-30 10:46] เปลี่ยนจาก [innerHtml] เป็น interpolation เพื่อลดความเสี่ยง HTML Injection/XSS (โค้ดเดิม) -->
+        <!-- <span [innerHtml]="headCounselor">  </span> -->
+
+        <!-- [Added by Antigravity | 2026-12-30 10:46] แสดงผลข้อความด้วย interpolation แทน [innerHtml] -->
+        <span>{{headCounselor}}</span>
+        <!-- [End Added by Antigravity | 2026-12-30 10:46] -->
+
         <!-- &nbsp;&nbsp;ผู้หารือ {{ConsulationviewModel.counselor_title}}{{ConsulationviewModel.counselor_name}} {{ConsulationviewModel.counselor_middlename}} {{ConsulationviewModel.counselor_surname}} &nbsp;&nbsp;
         สมาชิกสภาผู้แทนราษฎร{{ConsulationviewModel.counselortype_name}} &nbsp;&nbsp; {{ConsulationviewModel.partylist_name}} -->
     </div>

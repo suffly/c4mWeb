@@ -1,7 +1,13 @@
 <app-loading *ngIf="loading"></app-loading>
 <div class="card-header assert-row">
     <div class="assert-row" >
-        <span [innerHtml]="headMinistry">  </span>
+        <!-- [Edited by Antigravity | 2026-12-30 10:46] เปลี่ยนจาก [innerHtml] เป็น interpolation เพื่อลดความเสี่ยง HTML Injection/XSS (โค้ดเดิม) -->
+        <!-- <span [innerHtml]="headMinistry">  </span> -->
+
+        <!-- [Added by Antigravity | 2026-12-30 10:46] แสดงผลข้อความด้วย interpolation แทน [innerHtml] -->
+        <span>{{headMinistry}}</span>
+        <!-- [End Added by Antigravity | 2026-12-30 10:46] -->
+
     </div>
     <!-- <label for="">ข้อปรึกษาหารือถึง</label> -->
     <!-- {{this.currentUser.costcenter_name}} -->

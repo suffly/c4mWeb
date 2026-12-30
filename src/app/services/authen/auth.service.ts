@@ -55,7 +55,13 @@ export class AuthService {
   }
 
   isLoggedIn() {
-    return !this.currentUser;
+    // [Edited by Antigravity | 2026-12-30 10:46] แก้เงื่อนไข isLoggedIn() ที่เดิมกลับด้าน (!this.currentUser) ให้ตรวจสอบ access_token จริง (โค้ดเดิม)
+    // return !this.currentUser;
+
+    // [Added by Antigravity | 2026-12-30 10:46] คืนค่า true เมื่อมี access_token ใน currentUserValue
+    return !!this.currentUserValue?.access_token;
+    // [End Added by Antigravity | 2026-12-30 10:46]
+
   }
 
   isTokenExpired(response: any) {
