@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy} from '@angular/core';
+import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -17,6 +17,7 @@ import { UserInsertdialogComponent } from '../user-insertdialog/user-insertdialo
     selector: 'app-userviewlist',
     templateUrl: './userviewlist.component.html',
     styleUrls: ['./userviewlist.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UserviewlistComponent implements OnInit, OnDestroy {

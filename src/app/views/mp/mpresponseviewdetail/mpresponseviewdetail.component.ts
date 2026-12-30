@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ElementRef, ViewChild, Inject, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, inject, ElementRef, ViewChild, Inject, ChangeDetectorRef, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, AbstractControl, ValidationErrors, FormControl, NgForm, FormGroupDirective } from "@angular/forms";
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -18,6 +18,7 @@ import { Attachres } from '@app/models/attachres';
     selector: 'app-mpresponseviewdetail',
     templateUrl: './mpresponseviewdetail.component.html',
     styleUrls: ['./mpresponseviewdetail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MpresponseviewdetailComponent implements OnInit, OnDestroy {

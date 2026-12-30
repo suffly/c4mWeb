@@ -1,7 +1,13 @@
-import { Component, inject, ElementRef, ViewChild, AfterViewInit, OnDestroy, OnInit} from '@angular/core';
+import { Component, inject, ElementRef, ViewChild, AfterViewInit, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+// [Edited by Antigravity | 2026-12-30 09:09] เปลี่ยน import ToastrService จาก ngx-toastr เป็น @iqx-limited/ngx-toastr สำหรับ Angular 22 (โค้ดเดิม)
+// import { ToastrService } from 'ngx-toastr';
+
+// [Added by Antigravity | 2026-12-30 09:09] import ToastrService จาก @iqx-limited/ngx-toastr
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+// [End Added by Antigravity | 2026-12-30 09:09]
+
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
@@ -43,6 +49,7 @@ import { Counselorview } from 'src/app/models/counselorview';
     selector: 'app-home',
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 //-- set value for select search AfterViewInit, OnDestroy

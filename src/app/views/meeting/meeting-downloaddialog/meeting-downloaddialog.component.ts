@@ -1,10 +1,16 @@
-import { Component, OnInit, ElementRef, Input, Output, Inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ElementRef, Input, Output, Inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, AbstractControl, ValidationErrors, FormControl, NgForm, FormGroupDirective } from "@angular/forms";
 import { MatSnackBar, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition, } from '@angular/material/snack-bar';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+// [Edited by Antigravity | 2026-12-30 09:09] เปลี่ยน import ToastrService จาก ngx-toastr เป็น @iqx-limited/ngx-toastr สำหรับ Angular 22 (โค้ดเดิม)
+// import { ToastrService } from 'ngx-toastr';
+
+// [Added by Antigravity | 2026-12-30 09:09] import ToastrService จาก @iqx-limited/ngx-toastr
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+// [End Added by Antigravity | 2026-12-30 09:09]
+
 import { MatTableDataSource } from '@angular/material/table';
 import { FileSaverService } from 'ngx-filesaver';
 import { DatePipe } from '@angular/common';
@@ -19,6 +25,7 @@ import { ReportmeetingService } from '@app/services/reportmeeting.service';
     selector: 'app-meeting-downloaddialog',
     templateUrl: './meeting-downloaddialog.component.html',
     styleUrls: ['./meeting-downloaddialog.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MeetingDownloaddialogComponent implements OnInit {

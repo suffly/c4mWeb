@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy} from '@angular/core';
+import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -6,7 +6,12 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+// [Edited by Antigravity | 2026-12-30 09:09] เปลี่ยน import ToastrService จาก ngx-toastr เป็น @iqx-limited/ngx-toastr สำหรับ Angular 22 (โค้ดเดิม)
+// import { ToastrService } from 'ngx-toastr';
+
+// [Added by Antigravity | 2026-12-30 09:09] import ToastrService จาก @iqx-limited/ngx-toastr
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+// [End Added by Antigravity | 2026-12-30 09:09]
 
 import { CounselorService } from '@app/services/counselor.service';
 import { Member } from '@app/models/member';
@@ -15,6 +20,7 @@ import { Member } from '@app/models/member';
     selector: 'app-memberviewlist',
     templateUrl: './memberviewlist.component.html',
     styleUrls: ['./memberviewlist.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MemberviewlistComponent implements OnInit, OnDestroy {

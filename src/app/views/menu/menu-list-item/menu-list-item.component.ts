@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { ChangeDetectorRef } from '@angular/core';
@@ -11,6 +11,7 @@ import { NavItem } from '@app/models/nav-item';
     selector: 'app-menu-list-item',
     templateUrl: './menu-list-item.component.html',
     styleUrls: ['./menu-list-item.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MenuListItemComponent implements OnInit {

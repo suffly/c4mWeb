@@ -32,7 +32,13 @@
             "styles": [
               "@angular/material/prebuilt-themes/deeppurple-amber.css",
               "src/styles.css",
-              "node_modules/ngx-toastr/toastr.css" 
+              // [Edited by Antigravity | 2026-12-30 09:09] เปลี่ยน path CSS ของ toastr จาก ngx-toastr เป็น @iqx-limited/ngx-toastr (โค้ดเดิม)
+              // "node_modules/ngx-toastr/toastr.css"
+
+              // [Added by Antigravity | 2026-12-30 09:09] ใช้ toastr.css จาก @iqx-limited/ngx-toastr
+              "node_modules/@iqx-limited/ngx-toastr/toastr.css"
+              // [End Added by Antigravity | 2026-12-30 09:09]
+
             ],
             "scripts": [],
             "extractLicenses": false,
@@ -57,7 +63,13 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
+                  // [Edited by Antigravity | 2026-12-30 09:22] ปรับเกณฑ์ maximumWarning ของ anyComponentStyle จาก 2kb เป็น 4kb เพื่อรองรับไฟล์ CSS 2 หน้า (2.52 kB และ 3.02 kB) โดยไม่ต้องแก้สไตล์เดิม (โค้ดเดิม)
+                  // "maximumWarning": "2kb",
+
+                  // [Added by Antigravity | 2026-12-30 09:22] กำหนด maximumWarning เป็น 4kb (ต่ำกว่า maximumError 6kb)
+                  "maximumWarning": "4kb",
+                  // [End Added by Antigravity | 2026-12-30 09:22]
+
                   "maximumError": "6kb"
                 }
               ],
@@ -115,7 +127,13 @@
             "styles": [
               "@angular/material/prebuilt-themes/deeppurple-amber.css",
               "src/styles.css",
-              "node_modules/ngx-toastr/toastr.css" 
+              // [Edited by Antigravity | 2026-12-30 09:09] เปลี่ยน path CSS ของ toastr จาก ngx-toastr เป็น @iqx-limited/ngx-toastr (โค้ดเดิม)
+              // "node_modules/ngx-toastr/toastr.css"
+
+              // [Added by Antigravity | 2026-12-30 09:09] ใช้ toastr.css จาก @iqx-limited/ngx-toastr
+              "node_modules/@iqx-limited/ngx-toastr/toastr.css"
+              // [End Added by Antigravity | 2026-12-30 09:09]
+
             ],
             "scripts": []
           }

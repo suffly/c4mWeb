@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy} from '@angular/core';
+import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -16,6 +16,7 @@ import { CostcenterInsertdialogComponent } from '../costcenter-insertdialog/cost
     selector: 'app-costcenterviewlist',
     templateUrl: './costcenterviewlist.component.html',
     styleUrls: ['./costcenterviewlist.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CostcenterviewlistComponent implements OnInit, OnDestroy {

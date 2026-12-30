@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy} from '@angular/core';
+import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -22,6 +22,7 @@ import { ApprovedPublicdialogComponent } from '../approved-publicdialog/approved
     selector: 'app-approvedviewlist',
     templateUrl: './approvedviewlist.component.html',
     styleUrls: ['./approvedviewlist.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ApprovedviewlistComponent implements OnInit, OnDestroy {

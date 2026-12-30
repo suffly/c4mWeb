@@ -1,6 +1,12 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ToastrService } from 'ngx-toastr';
+// [Edited by Antigravity | 2026-12-30 09:09] เปลี่ยน import ToastrService จาก ngx-toastr เป็น @iqx-limited/ngx-toastr สำหรับ Angular 22 (โค้ดเดิม)
+// import { ToastrService } from 'ngx-toastr';
+
+// [Added by Antigravity | 2026-12-30 09:09] import ToastrService จาก @iqx-limited/ngx-toastr
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+// [End Added by Antigravity | 2026-12-30 09:09]
+
 import { Router } from '@angular/router';
 
 import { SummaryreportService } from '@app/services/summaryreport.service';
@@ -10,6 +16,7 @@ import { Summaryreport } from '@app/models/summaryreport';
     selector: 'app-report-deletedialog',
     templateUrl: './report-deletedialog.component.html',
     styleUrls: ['./report-deletedialog.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReportDeletedialogComponent implements OnInit {

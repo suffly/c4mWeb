@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy} from '@angular/core';
+import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -16,6 +16,7 @@ import { MinistryInsertdialogComponent } from '../ministry-insertdialog/ministry
     selector: 'app-ministryviewlist',
     templateUrl: './ministryviewlist.component.html',
     styleUrls: ['./ministryviewlist.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MinistryviewlistComponent implements OnInit, OnDestroy {

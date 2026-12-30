@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ElementRef, ViewChild, Inject, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, inject, ElementRef, ViewChild, Inject, ChangeDetectorRef, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, AbstractControl, ValidationErrors, FormControl, NgForm, FormGroupDirective } from "@angular/forms";
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -26,6 +26,7 @@ import { AttachresInsertdialogComponent } from '@app/views/response/attachres/at
     selector: 'app-garesponseviewdetail',
     templateUrl: './garesponseviewdetail.component.html',
     styleUrls: ['./garesponseviewdetail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GaresponseviewdetailComponent implements OnInit, OnDestroy {

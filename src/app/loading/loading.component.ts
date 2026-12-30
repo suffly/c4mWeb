@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-loading',
@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
                 <div id="spinner"></div>
               </div>`,
     styleUrls: ['./loading.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoadingComponent implements OnInit {

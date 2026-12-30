@@ -14,10 +14,16 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { JwtInterceptor } from './interceptor/jwt.interceptor';
 import { HttpErrorInterceptor } from './interceptor/http-error.interceptor';
-import { ToastrModule } from 'ngx-toastr';
+// [Edited by Antigravity | 2026-12-30 09:09] เปลี่ยนจาก ngx-toastr (archived/ไม่รองรับ Angular 22) เป็น @iqx-limited/ngx-toastr@5 ด้วย provideToastr() (โค้ดเดิม)
+// import { ToastrModule } from 'ngx-toastr';
+
+// [Added by Antigravity | 2026-12-30 09:09] import provideToastr จาก @iqx-limited/ngx-toastr
+import { provideToastr } from '@iqx-limited/ngx-toastr';
+// [End Added by Antigravity | 2026-12-30 09:09]
+
 
 
 
@@ -294,7 +300,8 @@ export const APP_DATE_FORMATS = {
     bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
         CommonModule,
-        ToastrModule.forRoot(),
+        // [Edited by Antigravity | 2026-12-30 09:09] ย้าย ToastrModule.forRoot() ไปใช้ provideToastr() ใน providers ตาม @iqx-limited/ngx-toastr@5 (โค้ดเดิม)
+        // ToastrModule.forRoot(),
         MatAutocompleteModule,
         MatBadgeModule,
         MatBottomSheetModule,
@@ -357,12 +364,17 @@ export const APP_DATE_FORMATS = {
         // [Added by Antigravity | 2026-12-24 18:20] คงไว้เฉพาะ provider ที่ถูกต้องและไม่ซ้ำ
         { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
         DatePipe,
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
 
         // [Added by Antigravity | 2026-12-29 18:39] เพิ่ม provideAnimationsAsync() แทน BrowserAnimationsModule และ provideZoneChangeDetection() เพื่อคงพฤติกรรม Zone.js เดิม 100% บน Angular 22
         provideAnimationsAsync(),
         provideZoneChangeDetection({ eventCoalescing: true }),
         // [End Added by Antigravity | 2026-12-29 18:39]
+
+        // [Added by Antigravity | 2026-12-30 09:09] เพิ่ม provideToastr() แทน ToastrModule.forRoot() ตาม @iqx-limited/ngx-toastr@5
+        provideToastr(),
+        // [End Added by Antigravity | 2026-12-30 09:09]
+
 
     ] })
 export class AppModule { }

@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy} from '@angular/core';
+import { Component, inject, ElementRef, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatPaginator } from '@angular/material/paginator';
@@ -19,6 +19,7 @@ import { MeetingDownloaddialogComponent } from '../meeting-downloaddialog/meetin
     selector: 'app-meetingviewlist',
     templateUrl: './meetingviewlist.component.html',
     styleUrls: ['./meetingviewlist.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MeetingviewlistComponent implements OnInit, OnDestroy {

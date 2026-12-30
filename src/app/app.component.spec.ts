@@ -48,7 +48,7 @@ import { of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { AuthService } from './services/authen/auth.service';
 import { Userprofile } from './models/userprofile';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('AppComponent', () => {
   const mockAuthService = {
@@ -65,7 +65,7 @@ describe('AppComponent', () => {
     // providers: [{ provide: AuthService, useValue: mockAuthService }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 
     // [Added by Antigravity | 2026-12-29 18:39] ใช้ provideRouter([]) ใน providers แทน RouterTestingModule
-    providers: [{ provide: AuthService, useValue: mockAuthService }, provideRouter([]), provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [{ provide: AuthService, useValue: mockAuthService }, provideRouter([]), provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
     // [End Added by Antigravity | 2026-12-29 18:39]
 
 }).compileComponents();
