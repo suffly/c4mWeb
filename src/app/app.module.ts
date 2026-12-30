@@ -1,9 +1,13 @@
 // [Edited by Antigravity | 2026-12-24 18:20] นำ CUSTOM_ELEMENTS_SCHEMA ออกเพื่อให้ Angular ตรวจสอบแท็กใน template อย่างเคร่งครัด (โค้ดเดิม)
 // import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
-// [Added by Antigravity | 2026-12-24 18:20] import เฉพาะ NgModule
-import { NgModule } from '@angular/core';
-// [End Added by Antigravity | 2026-12-24 18:20]
+// [Edited by Antigravity | 2026-12-29 18:39] เพิ่ม import provideZoneChangeDetection เพื่อคงการทำงานแบบ Zone.js เดิม 100% เมื่อขึ้น Angular 22 (โค้ดเดิม)
+// import { NgModule } from '@angular/core';
+
+// [Added by Antigravity | 2026-12-29 18:39] import NgModule และ provideZoneChangeDetection
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
+// [End Added by Antigravity | 2026-12-29 18:39]
+
 
 import { BrowserModule } from '@angular/platform-browser';
 
@@ -64,9 +68,21 @@ import { ThaidatePipe } from './pipes/dateformat/thaidate.pipe';
 
 
 //export
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+// [Edited by Antigravity | 2026-12-29 18:39] เปลี่ยนจาก BrowserAnimationsModule (deprecated) เป็น provideAnimationsAsync() (โค้ดเดิม)
+// import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+
+// [Added by Antigravity | 2026-12-29 18:39] import provideAnimationsAsync แทน BrowserAnimationsModule
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+// [End Added by Antigravity | 2026-12-29 18:39]
+
 import { MatOptionModule, MatNativeDateModule , DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, NativeDateAdapter } from '@angular/material/core';
-import { FileSaverModule } from 'ngx-filesaver';
+// [Edited by Antigravity | 2026-12-29 18:18] ngx-filesaver@21 ยกเลิก FileSaverModule เปลี่ยนเป็น standalone FileSaverDirective (FileSaverService ยังคง providedIn: 'root' เหมือนเดิม) (โค้ดเดิม)
+// import { FileSaverModule } from 'ngx-filesaver';
+
+// [Added by Antigravity | 2026-12-29 18:18] import FileSaverDirective แทน FileSaverModule
+import { FileSaverDirective } from 'ngx-filesaver';
+// [End Added by Antigravity | 2026-12-29 18:18]
+
 
 //view
 import { HomeComponent } from './views/home/home.component';
@@ -238,7 +254,8 @@ export const APP_DATE_FORMATS = {
         PpsearchdetailsComponent,
     ],
     exports: [
-        BrowserAnimationsModule,
+        // [Edited by Antigravity | 2026-12-29 18:39] นำ BrowserAnimationsModule (deprecated) ออก เปลี่ยนไปใช้ provideAnimationsAsync() ใน providers แทน (โค้ดเดิม)
+        // BrowserAnimationsModule,
         MatToolbarModule,
         MatInputModule,
         MatCardModule,
@@ -263,7 +280,13 @@ export const APP_DATE_FORMATS = {
         MatSortModule,
         MatCheckboxModule,
         MatTabsModule,
-        FileSaverModule,
+        // [Edited by Antigravity | 2026-12-29 18:18] เปลี่ยน FileSaverModule เป็น FileSaverDirective ตาม ngx-filesaver@21 (โค้ดเดิม)
+        // FileSaverModule,
+
+        // [Added by Antigravity | 2026-12-29 18:18] export FileSaverDirective แทน FileSaverModule
+        FileSaverDirective,
+        // [End Added by Antigravity | 2026-12-29 18:18]
+
         MatProgressBarModule,
         MatAutocompleteModule,
         ReactiveFormsModule,
@@ -312,8 +335,15 @@ export const APP_DATE_FORMATS = {
         DialogModule,
         NgFor,
         FormsModule,
-        BrowserAnimationsModule,
-        FileSaverModule,
+        // [Edited by Antigravity | 2026-12-29 18:39] นำ BrowserAnimationsModule (deprecated) ออก เปลี่ยนไปใช้ provideAnimationsAsync() ใน providers แทน (โค้ดเดิม)
+        // BrowserAnimationsModule,
+        // [Edited by Antigravity | 2026-12-29 18:18] เปลี่ยน FileSaverModule เป็น FileSaverDirective ตาม ngx-filesaver@21 (โค้ดเดิม)
+        // FileSaverModule,
+
+        // [Added by Antigravity | 2026-12-29 18:18] import FileSaverDirective แทน FileSaverModule
+        FileSaverDirective,
+        // [End Added by Antigravity | 2026-12-29 18:18]
+
         ReactiveFormsModule], providers: [
         { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
         { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
@@ -328,5 +358,11 @@ export const APP_DATE_FORMATS = {
         { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
         DatePipe,
         provideHttpClient(withInterceptorsFromDi()),
+
+        // [Added by Antigravity | 2026-12-29 18:39] เพิ่ม provideAnimationsAsync() แทน BrowserAnimationsModule และ provideZoneChangeDetection() เพื่อคงพฤติกรรม Zone.js เดิม 100% บน Angular 22
+        provideAnimationsAsync(),
+        provideZoneChangeDetection({ eventCoalescing: true }),
+        // [End Added by Antigravity | 2026-12-29 18:39]
+
     ] })
 export class AppModule { }

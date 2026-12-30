@@ -75,11 +75,23 @@
         </table>
     </div>
 
-    <div *ngIf="ATCRModel.length !=0" class="card-header background-white">
+    <!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี ATCRModel ยังเป็น undefined (โค้ดเดิม) -->
+    <!-- <div *ngIf="ATCRModel.length !=0" class="card-header background-white"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ ATCRModel ก่อนอ่าน .length -->
+    <div *ngIf="ATCRModel && ATCRModel.length != 0" class="card-header background-white">
+    <!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
         <label for=""> เอกสารแนบ </label>
     </div>
     
-    <div *ngIf="ATCRModel.length !=0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี ATCRModel ยังเป็น undefined (โค้ดเดิม) -->
+    <!-- <div *ngIf="ATCRModel.length !=0" class="mat-elevation-z8 margin-bottom-60"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ ATCRModel ก่อนอ่าน .length -->
+    <div *ngIf="ATCRModel && ATCRModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
         <table  mat-table [dataSource]="dataSourceAttachres" matSort class="mat-elevation-z8">
             <ng-container matColumnDef="meeting_id">
                 <th mat-header-cell *matHeaderCellDef></th>

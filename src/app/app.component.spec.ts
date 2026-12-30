@@ -29,11 +29,21 @@
 //   });
 // });
 
+// [Added by Antigravity | 2026-12-29 18:29] ระบุ reference types="jasmine" เพื่อให้ TypeScript 6.0 รู้จัก describe/it/expect แม้รันผ่าน tsconfig.json
+/// <reference types="jasmine" />
+// [End Added by Antigravity | 2026-12-29 18:29]
+
 // [Added by Antigravity | 2026-12-24 18:20] เพิ่ม Unit Test ที่สอดคล้องกับ AppComponent และ AuthService ปัจจุบัน
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+// [Edited by Antigravity | 2026-12-29 18:39] เปลี่ยนจาก RouterTestingModule (deprecated) เป็น provideRouter([]) จาก @angular/router (โค้ดเดิม)
+// import { RouterTestingModule } from '@angular/router/testing';
+
+// [Added by Antigravity | 2026-12-29 18:39] import provideRouter แทน RouterTestingModule
+import { provideRouter } from '@angular/router';
+// [End Added by Antigravity | 2026-12-29 18:39]
+
 import { of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { AuthService } from './services/authen/auth.service';
@@ -50,8 +60,14 @@ describe('AppComponent', () => {
     await TestBed.configureTestingModule({
     declarations: [AppComponent],
     schemas: [NO_ERRORS_SCHEMA],
-    imports: [RouterTestingModule],
-    providers: [{ provide: AuthService, useValue: mockAuthService }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    // [Edited by Antigravity | 2026-12-29 18:39] เปลี่ยนจาก imports: [RouterTestingModule] เป็น provideRouter([]) ใน providers (โค้ดเดิม)
+    // imports: [RouterTestingModule],
+    // providers: [{ provide: AuthService, useValue: mockAuthService }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+
+    // [Added by Antigravity | 2026-12-29 18:39] ใช้ provideRouter([]) ใน providers แทน RouterTestingModule
+    providers: [{ provide: AuthService, useValue: mockAuthService }, provideRouter([]), provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    // [End Added by Antigravity | 2026-12-29 18:39]
+
 }).compileComponents();
   });
 

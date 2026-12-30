@@ -90,11 +90,23 @@
       </table>
     </div>
 
-    <div *ngIf="CSLMModel?.length != 0" class="card-header background-white">
+    <!-- [Edited by Antigravity | 2026-12-29 18:21] แก้ warning NG8107 เปลี่ยนจาก ?.length เป็นการตรวจค่าว่างก่อนอ่าน .length (โค้ดเดิม) -->
+    <!-- <div *ngIf="CSLMModel?.length != 0" class="card-header background-white"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:21] ใช้ CSLMModel && CSLMModel.length != 0 เพื่อปิด warning NG8107 และป้องกัน undefined -->
+    <div *ngIf="CSLMModel && CSLMModel.length != 0" class="card-header background-white">
+    <!-- [End Added by Antigravity | 2026-12-29 18:21] -->
+
         <label for=""> หน่วยงานที่เกี่ยวข้อง </label>
     </div>
     
-    <div *ngIf="CSLMModel?.length != 0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [Edited by Antigravity | 2026-12-29 18:21] แก้ warning NG8107 เปลี่ยนจาก ?.length เป็นการตรวจค่าว่างก่อนอ่าน .length (โค้ดเดิม) -->
+    <!-- <div *ngIf="CSLMModel?.length != 0" class="mat-elevation-z8 margin-bottom-60"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:21] ใช้ CSLMModel && CSLMModel.length != 0 เพื่อปิด warning NG8107 และป้องกัน undefined -->
+    <div *ngIf="CSLMModel && CSLMModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [End Added by Antigravity | 2026-12-29 18:21] -->
+
         <table mat-table [dataSource]="dataSourceCSLM" matSort class="mat-elevation-z8 " >
             <ng-container matColumnDef="meeting_id">
                 <th mat-header-cell *matHeaderCellDef></th>
@@ -144,11 +156,23 @@
         </table>
     </div>
 
-    <div *ngIf="CSLPModel?.length != 0" class="card-header background-white">
+    <!-- [Edited by Antigravity | 2026-12-29 18:21] แก้ warning NG8107 เปลี่ยนจาก ?.length เป็นการตรวจค่าว่างก่อนอ่าน .length (โค้ดเดิม) -->
+    <!-- <div *ngIf="CSLPModel?.length != 0" class="card-header background-white"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:21] ใช้ CSLPModel && CSLPModel.length != 0 เพื่อปิด warning NG8107 และป้องกัน undefined -->
+    <div *ngIf="CSLPModel && CSLPModel.length != 0" class="card-header background-white">
+    <!-- [End Added by Antigravity | 2026-12-29 18:21] -->
+
         <label for=""> จังหวัด </label>
     </div>
     
-    <div *ngIf="CSLPModel?.length != 0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [Edited by Antigravity | 2026-12-29 18:21] แก้ warning NG8107 เปลี่ยนจาก ?.length เป็นการตรวจค่าว่างก่อนอ่าน .length (โค้ดเดิม) -->
+    <!-- <div *ngIf="CSLPModel?.length != 0" class="mat-elevation-z8 margin-bottom-60"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:21] ใช้ CSLPModel && CSLPModel.length != 0 เพื่อปิด warning NG8107 และป้องกัน undefined -->
+    <div *ngIf="CSLPModel && CSLPModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [End Added by Antigravity | 2026-12-29 18:21] -->
+
         <table mat-table [dataSource]="dataSourceCSLP" matSort class="mat-elevation-z8">
             <ng-container matColumnDef="meeting_id">
                 <th mat-header-cell *matHeaderCellDef></th>
@@ -177,11 +201,23 @@
         </table>
     </div>
     
-    <div *ngIf="AtchModel?.length !=0" class="card-header background-white">
+    <!-- [Edited by Antigravity | 2026-12-29 18:21] แก้ warning NG8107 เปลี่ยนจาก ?.length เป็นการตรวจค่าว่างก่อนอ่าน .length (โค้ดเดิม) -->
+    <!-- <div *ngIf="AtchModel?.length !=0" class="card-header background-white"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:21] ใช้ AtchModel && AtchModel.length != 0 เพื่อปิด warning NG8107 และป้องกัน undefined -->
+    <div *ngIf="AtchModel && AtchModel.length != 0" class="card-header background-white">
+    <!-- [End Added by Antigravity | 2026-12-29 18:21] -->
+
         <label for=""> เอกสารแนบ </label>
     </div>
     
-    <div *ngIf="AtchModel?.length !=0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [Edited by Antigravity | 2026-12-29 18:21] แก้ warning NG8107 เปลี่ยนจาก ?.length เป็นการตรวจค่าว่างก่อนอ่าน .length (โค้ดเดิม) -->
+    <!-- <div *ngIf="AtchModel?.length !=0" class="mat-elevation-z8 margin-bottom-60"> -->
+
+    <!-- [Added by Antigravity | 2026-12-29 18:21] ใช้ AtchModel && AtchModel.length != 0 เพื่อปิด warning NG8107 และป้องกัน undefined -->
+    <div *ngIf="AtchModel && AtchModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+    <!-- [End Added by Antigravity | 2026-12-29 18:21] -->
+
         <table mat-table [dataSource]="dataSourceAttach" matSort class="mat-elevation-z8">
             <ng-container matColumnDef="meeting_id">
                 <th mat-header-cell *matHeaderCellDef></th>

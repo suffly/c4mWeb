@@ -68,11 +68,23 @@
     <!-- <mat-paginator #paginator [pageSize]="this.pageSize" [pageSizeOptions]="this.pageSizeOptions" showFirstLastButtons></mat-paginator> -->
 </div>
 
-<div *ngIf="CSLMModel.length != 0" class="card-header background-white">
+<!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี CSLMModel ยังเป็น undefined (โค้ดเดิม) -->
+<!-- <div *ngIf="CSLMModel.length != 0" class="card-header background-white"> -->
+
+<!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ CSLMModel ก่อนอ่าน .length -->
+<div *ngIf="CSLMModel && CSLMModel.length != 0" class="card-header background-white">
+<!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
     <label for=""> หน่วยงานที่เกี่ยวข้อง </label>
 </div>
 
-<div *ngIf="CSLMModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+<!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี CSLMModel ยังเป็น undefined (โค้ดเดิม) -->
+<!-- <div *ngIf="CSLMModel.length != 0" class="mat-elevation-z8 margin-bottom-60"> -->
+
+<!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ CSLMModel ก่อนอ่าน .length -->
+<div *ngIf="CSLMModel && CSLMModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+<!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
     <table mat-table [dataSource]="dataSourceCSLM" matSort class="mat-elevation-z8">
         <ng-container matColumnDef="meeting_id">
             <th mat-header-cell *matHeaderCellDef></th>
@@ -137,11 +149,23 @@
     <!-- <mat-paginator #paginatorCSLM [pageSize]="this.pageSizeCSLM" [pageSizeOptions]="this.pageSizeOptionsCSLM" showFirstLastButtons></mat-paginator> -->
 </div>
 
-<div *ngIf="CSLPModel.length != 0" class="card-header background-white">
+<!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี CSLPModel ยังเป็น undefined (โค้ดเดิม) -->
+<!-- <div *ngIf="CSLPModel.length != 0" class="card-header background-white"> -->
+
+<!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ CSLPModel ก่อนอ่าน .length -->
+<div *ngIf="CSLPModel && CSLPModel.length != 0" class="card-header background-white">
+<!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
     <label for=""> จังหวัด </label>
 </div>
 
-<div *ngIf="CSLPModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+<!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี CSLPModel ยังเป็น undefined (โค้ดเดิม) -->
+<!-- <div *ngIf="CSLPModel.length != 0" class="mat-elevation-z8 margin-bottom-60"> -->
+
+<!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ CSLPModel ก่อนอ่าน .length -->
+<div *ngIf="CSLPModel && CSLPModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+<!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
     <table mat-table [dataSource]="dataSourceCSLP" matSort class="mat-elevation-z8">
         <ng-container matColumnDef="meeting_id">
             <th mat-header-cell *matHeaderCellDef></th>
@@ -188,11 +212,23 @@
     <!-- <mat-paginator #paginatorCSLP [pageSize]="this.pageSizeCSLP" [pageSizeOptions]="this.pageSizeOptionsCSLP" showFirstLastButtons></mat-paginator> -->
 </div>
 
-<div *ngIf="AtchModel.length != 0" class="card-header background-white">
+<!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี AtchModel ยังเป็น undefined (โค้ดเดิม) -->
+<!-- <div *ngIf="AtchModel.length != 0" class="card-header background-white"> -->
+
+<!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ AtchModel ก่อนอ่าน .length -->
+<div *ngIf="AtchModel && AtchModel.length != 0" class="card-header background-white">
+<!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
     <label for=""> เอกสารแนบ </label>
 </div>
 
-<div *ngIf="AtchModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+<!-- [Edited by Antigravity | 2026-12-29 18:39] เพิ่มการตรวจค่าว่างก่อนอ่าน .length ป้องกัน Runtime Error กรณี AtchModel ยังเป็น undefined (โค้ดเดิม) -->
+<!-- <div *ngIf="AtchModel.length != 0" class="mat-elevation-z8 margin-bottom-60"> -->
+
+<!-- [Added by Antigravity | 2026-12-29 18:39] ตรวจ AtchModel ก่อนอ่าน .length -->
+<div *ngIf="AtchModel && AtchModel.length != 0" class="mat-elevation-z8 margin-bottom-60">
+<!-- [End Added by Antigravity | 2026-12-29 18:39] -->
+
     <table mat-table [dataSource]="dataSourceAttach" matSort class="mat-elevation-z8">
         <ng-container matColumnDef="meeting_id">
             <th mat-header-cell *matHeaderCellDef></th>
